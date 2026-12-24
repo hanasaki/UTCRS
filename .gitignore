@@ -1,0 +1,9 @@
+# Copyright 2026 Frederick Bloom
+/target/
+/bin/
+/vendor/
+/evidence/
+*.profraw
+*.profdata
+*.sqlite*
+.env
