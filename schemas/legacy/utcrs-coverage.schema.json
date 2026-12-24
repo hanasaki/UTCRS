@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:coverage:v1.0.0",
+  "title": "UTCRS Coverage Schema",
+  "description": "Schema for LCOV/JaCoCo style line and partial branch coverage.",
+  "type": "object",
+  "required": ["test_category_source", "file_path", "metrics", "line_details"],
+  "properties": {
+    "test_category_source": { "type": "string", "enum": ["unit", "integration", "e2e", "performance", "mutation", "fuzz"], "description": "The category of test that generated this coverage chunk." },
+    "file_path": { "type": "string", "description": "The path to the source file being measured." },
+    "metrics": {
+      "type": "object",
+      "required": ["lines_total", "lines_hit"],
+      "description": "Aggregate coverage totals for the specified file.",
+      "properties": {
+        "lines_total": { "type": "integer", "description": "Total number of executable lines in the file." },
+        "lines_hit": { "type": "integer", "description": "Number of lines executed at least once." },
+        "branches_total": { "type": "integer", "description": "Total number of logical branches in the file." },
+        "branches_hit": { "type": "integer", "description": "Number of logical branches executed at least once." }
+      }
+    },
+    "line_details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_number", "status"],
+        "properties": {
+          "line_number": { "type": "integer", "description": "The specific 1-indexed line number." },
+          "status": { "type": "string", "enum": ["hit", "partial", "missed"], "description": "Whether the line was fully covered, partially covered (branch missed), or missed." },
+          "branches_hit": { "type": "integer", "description": "Number of branches executed on this specific line (used for 'partial' status)." },
+          "branches_total": { "type": "integer", "description": "Total number of logical branches on this specific line." }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

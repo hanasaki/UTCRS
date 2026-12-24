@@ -1,0 +1,345 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>coverage/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>coverage/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use anyhow::{Context, Result, ensure};</span>
+<span class="">    3|       |pub use coverage_api::*;</span>
+<span class="hit">    4|  8.20k|pub fn parse(s: &amp;str) -&gt; Result&lt;Coverage&gt; {</span>
+<span class="hit">    5|  8.20k|    let mut c = Coverage::default();</span>
+<span class="hit">    6|  8.20k|    if s.trim_start().starts_with('&lt;') {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (6:8): [True: 2, False: 8.20k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (6:8): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">    7|      2|        let doc = roxmltree::Document::parse(s)?;</span>
+<span class="">                                                             ^0</span>
+<span class="hit">    8|      6|        for n in doc.descendants().filter(|n| n.has_tag_name("line")) {</span>
+<span class="">                          ^2   ^2  ^2            ^2</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parse0B3_:</span>
+<span class="">  |    8|      6|        for n in doc.descendants().filter(|n| n.has_tag_name("line")) {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parse0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">    9|      2|            let parent = n</span>
+<span class="hit">   10|      2|                .ancestors()</span>
+<span class="hit">   11|      4|                .find_map(|a| {</span>
+<span class="">                               ^2</span>
+<span class="hit">   12|      4|                    a.attribute("filename").or_else(|| {</span>
+<span class="">                                                                     ^3</span>
+<span class="hit">   13|      3|                        a.has_tag_name("sourcefile")</span>
+<span class="hit">   14|      3|                            .then(|| a.attribute("name"))</span>
+<span class="">                                                   ^1^1</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNCNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses_000B7_:</span>
+<span class="">  |   14|      1|                            .then(|| a.attribute("name"))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNCNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses_000B7_</span>
+<span class="">  ------------------</span>
+<span class="hit">   15|      3|                            .flatten()</span>
+<span class="hit">   16|      3|                    })</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses_00B5_:</span>
+<span class="">  |   12|      3|                    a.attribute("filename").or_else(|| {</span>
+<span class="">  |   13|      3|                        a.has_tag_name("sourcefile")</span>
+<span class="">  |   14|      3|                            .then(|| a.attribute("name"))</span>
+<span class="">  |   15|      3|                            .flatten()</span>
+<span class="">  |   16|      3|                    })</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses_00B5_</span>
+<span class="">  ------------------</span>
+<span class="hit">   17|      4|                })</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses_0B3_:</span>
+<span class="">  |   11|      4|                .find_map(|a| {</span>
+<span class="">  |   12|      4|                    a.attribute("filename").or_else(|| {</span>
+<span class="">  |   13|       |                        a.has_tag_name("sourcefile")</span>
+<span class="">  |   14|       |                            .then(|| a.attribute("name"))</span>
+<span class="">  |   15|       |                            .flatten()</span>
+<span class="">  |   16|       |                    })</span>
+<span class="">  |   17|      4|                })</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   18|      2|                .context("source")?;</span>
+<span class="">                                                ^0</span>
+<span class="hit">   19|      2|            let pkg = n</span>
+<span class="hit">   20|      2|                .ancestors()</span>
+<span class="hit">   21|      6|                .find(|a| a.has_tag_name("package"))</span>
+<span class="">                               ^2</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses0_0B3_:</span>
+<span class="">  |   21|      6|                .find(|a| a.has_tag_name("package"))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses0_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   22|      2|                .and_then(|a| a.attribute("name"))</span>
+<span class="">                                            ^0^0</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses1_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses1_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   23|      2|                .unwrap_or("");</span>
+<span class="hit">   24|      2|            let line = n</span>
+<span class="hit">   25|      2|                .attribute("number")</span>
+<span class="hit">   26|      2|                .or_else(|| n.attribute("nr"))</span>
+<span class="">                                          ^1^1</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses2_0B3_:</span>
+<span class="">  |   26|      1|                .or_else(|| n.attribute("nr"))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses2_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   27|      2|                .context("line")?</span>
+<span class="">                                              ^0</span>
+<span class="hit">   28|      2|                .parse::&lt;u32&gt;()?;</span>
+<span class="">                                             ^0</span>
+<span class="hit">   29|      2|            let hits = n</span>
+<span class="hit">   30|      2|                .attribute("hits")</span>
+<span class="hit">   31|      2|                .or_else(|| n.attribute("ci"))</span>
+<span class="">                                          ^1^1</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parses3_0B3_:</span>
+<span class="">  |   31|      1|                .or_else(|| n.attribute("ci"))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parses3_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   32|      2|                .context("hits")?</span>
+<span class="">                                              ^0</span>
+<span class="hit">   33|      2|                .parse::&lt;u64&gt;()?;</span>
+<span class="">                                             ^0</span>
+<span class="hit">   34|      2|            *c.lines.entry(format!("{pkg}/{parent}:{line}")).or_default() |= hits &gt; 0;</span>
+<span class="">   35|       |        }</span>
+<span class="">   36|       |    } else {</span>
+<span class="hit">   37|  8.20k|        let mut file = "";</span>
+<span class="hit">   38|   106k|        for l in s.lines() {</span>
+<span class="">                               ^8.20k^8.20k</span>
+<span class="hit">   39|   106k|            if let Some(p) = l.strip_prefix("SF:") {</span>
+<span class="">                                      ^8.19k</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (39:20): [True: 8.19k, False: 98.3k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (39:20): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   40|  8.19k|                file = p;</span>
+<span class="hit">   41|  8.19k|                continue;</span>
+<span class="hit">   42|  98.3k|            }</span>
+<span class="hit">   43|  98.3k|            if l == "end_of_record" {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (43:16): [True: 1, False: 98.3k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (43:16): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   44|      1|                file = "";</span>
+<span class="hit">   45|      1|                continue;</span>
+<span class="hit">   46|  98.3k|            }</span>
+<span class="hit">   47|  98.3k|            let Some((k, v)) = l.split_once(':') else {</span>
+<span class="">                                    ^98.3k^98.3k</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (47:17): [True: 98.3k, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (47:17): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   48|      1|                continue;</span>
+<span class="">   49|       |            };</span>
+<span class="hit">   50|  98.3k|            let f: Vec&lt;_&gt; = v.split(',').collect();</span>
+<span class="hit">   51|  98.3k|            if !matches!(k, "DA" | "BRDA" | "FNDA") {</span>
+<span class="">                              ^98.3k             ^49.1k   ^2</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (51:16): [True: 1, False: 98.3k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (51:16): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   52|      1|                continue;</span>
+<span class="hit">   53|  98.3k|            }</span>
+<span class="hit">   54|  98.3k|            ensure!(!file.is_empty() &amp;&amp; f.len() &gt;= 2, "LCOV");</span>
+<span class="">                                                      ^98.3k</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (54:21): [True: 98.3k, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (54:21): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   55|  98.3k|            match k {</span>
+<span class="hit">   56|  98.3k|                "DA" =&gt; {</span>
+<span class="hit">   57|  49.1k|                    *c.lines</span>
+<span class="hit">   58|  49.1k|                        .entry(format!("{}:{}", file, f[0].parse::&lt;u64&gt;()?))</span>
+<span class="">                                       ^49.1k                                          ^1</span>
+<span class="hit">   59|  49.1k|                        .or_default() |= f[1].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">                                       ^49.1k                             ^0</span>
+<span class="">   60|       |                }</span>
+<span class="hit">   61|  49.1k|                "BRDA" =&gt; {</span>
+<span class="hit">   62|  49.1k|                    ensure!(f.len() == 4, "branch");</span>
+<span class="hit">   63|  49.1k|                    *c.branches</span>
+<span class="hit">   64|  49.1k|                        .entry(format!("{}:{}", file, f[..3].join(",")))</span>
+<span class="hit">   65|  49.1k|                        .or_default() |= f[3] != "-" &amp;&amp; f[3].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">                                                                      ^49.1k^49.1k        ^0</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (65:42): [True: 49.1k, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (65:42): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">   66|       |                }</span>
+<span class="">   67|       |                _ =&gt; {</span>
+<span class="hit">   68|      1|                    *c.functions</span>
+<span class="hit">   69|      1|                        .entry(format!("{}:{}", file, f[1..].join(",")))</span>
+<span class="hit">   70|      1|                        .or_default() |= f[0].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">                                                                          ^0</span>
+<span class="">   71|       |                }</span>
+<span class="">   72|       |            }</span>
+<span class="">   73|       |        }</span>
+<span class="">   74|       |    }</span>
+<span class="hit">   75|  8.19k|    ensure!(!c.lines.is_empty(), "no line metrics");</span>
+<span class="hit">   76|  8.19k|    Ok(c)</span>
+<span class="hit">   77|  8.20k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsgOuJawUKhA6_22hanaden_utcrs_coverage5parse:</span>
+<span class="">  |    4|  8.20k|pub fn parse(s: &amp;str) -&gt; Result&lt;Coverage&gt; {</span>
+<span class="">  |    5|  8.20k|    let mut c = Coverage::default();</span>
+<span class="">  |    6|  8.20k|    if s.trim_start().starts_with('&lt;') {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (6:8): [True: 2, False: 8.20k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |    7|      2|        let doc = roxmltree::Document::parse(s)?;</span>
+<span class="">  |                                                             ^0</span>
+<span class="">  |    8|      2|        for n in doc.descendants().filter(|n| n.has_tag_name("line")) {</span>
+<span class="">  |    9|      2|            let parent = n</span>
+<span class="">  |   10|      2|                .ancestors()</span>
+<span class="">  |   11|      2|                .find_map(|a| {</span>
+<span class="">  |   12|       |                    a.attribute("filename").or_else(|| {</span>
+<span class="">  |   13|       |                        a.has_tag_name("sourcefile")</span>
+<span class="">  |   14|       |                            .then(|| a.attribute("name"))</span>
+<span class="">  |   15|       |                            .flatten()</span>
+<span class="">  |   16|       |                    })</span>
+<span class="">  |   17|       |                })</span>
+<span class="">  |   18|      2|                .context("source")?;</span>
+<span class="">  |                                                ^0</span>
+<span class="">  |   19|      2|            let pkg = n</span>
+<span class="">  |   20|      2|                .ancestors()</span>
+<span class="">  |   21|      2|                .find(|a| a.has_tag_name("package"))</span>
+<span class="">  |   22|      2|                .and_then(|a| a.attribute("name"))</span>
+<span class="">  |   23|      2|                .unwrap_or("");</span>
+<span class="">  |   24|      2|            let line = n</span>
+<span class="">  |   25|      2|                .attribute("number")</span>
+<span class="">  |   26|      2|                .or_else(|| n.attribute("nr"))</span>
+<span class="">  |   27|      2|                .context("line")?</span>
+<span class="">  |                                              ^0</span>
+<span class="">  |   28|      2|                .parse::&lt;u32&gt;()?;</span>
+<span class="">  |                                             ^0</span>
+<span class="">  |   29|      2|            let hits = n</span>
+<span class="">  |   30|      2|                .attribute("hits")</span>
+<span class="">  |   31|      2|                .or_else(|| n.attribute("ci"))</span>
+<span class="">  |   32|      2|                .context("hits")?</span>
+<span class="">  |                                              ^0</span>
+<span class="">  |   33|      2|                .parse::&lt;u64&gt;()?;</span>
+<span class="">  |                                             ^0</span>
+<span class="">  |   34|      2|            *c.lines.entry(format!("{pkg}/{parent}:{line}")).or_default() |= hits &gt; 0;</span>
+<span class="">  |   35|       |        }</span>
+<span class="">  |   36|       |    } else {</span>
+<span class="">  |   37|  8.20k|        let mut file = "";</span>
+<span class="">  |   38|   106k|        for l in s.lines() {</span>
+<span class="">  |                               ^8.20k^8.20k</span>
+<span class="">  |   39|   106k|            if let Some(p) = l.strip_prefix("SF:") {</span>
+<span class="">  |                                      ^8.19k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (39:20): [True: 8.19k, False: 98.3k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   40|  8.19k|                file = p;</span>
+<span class="">  |   41|  8.19k|                continue;</span>
+<span class="">  |   42|  98.3k|            }</span>
+<span class="">  |   43|  98.3k|            if l == "end_of_record" {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (43:16): [True: 1, False: 98.3k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   44|      1|                file = "";</span>
+<span class="">  |   45|      1|                continue;</span>
+<span class="">  |   46|  98.3k|            }</span>
+<span class="">  |   47|  98.3k|            let Some((k, v)) = l.split_once(':') else {</span>
+<span class="">  |                                    ^98.3k^98.3k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (47:17): [True: 98.3k, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   48|      1|                continue;</span>
+<span class="">  |   49|       |            };</span>
+<span class="">  |   50|  98.3k|            let f: Vec&lt;_&gt; = v.split(',').collect();</span>
+<span class="">  |   51|  98.3k|            if !matches!(k, "DA" | "BRDA" | "FNDA") {</span>
+<span class="">  |                              ^98.3k             ^49.1k   ^2</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (51:16): [True: 1, False: 98.3k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   52|      1|                continue;</span>
+<span class="">  |   53|  98.3k|            }</span>
+<span class="">  |   54|  98.3k|            ensure!(!file.is_empty() &amp;&amp; f.len() &gt;= 2, "LCOV");</span>
+<span class="">  |                                                      ^98.3k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (54:21): [True: 98.3k, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   55|  98.3k|            match k {</span>
+<span class="">  |   56|  98.3k|                "DA" =&gt; {</span>
+<span class="">  |   57|  49.1k|                    *c.lines</span>
+<span class="">  |   58|  49.1k|                        .entry(format!("{}:{}", file, f[0].parse::&lt;u64&gt;()?))</span>
+<span class="">  |                                       ^49.1k                                          ^1</span>
+<span class="">  |   59|  49.1k|                        .or_default() |= f[1].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">  |                                       ^49.1k                             ^0</span>
+<span class="">  |   60|       |                }</span>
+<span class="">  |   61|  49.1k|                "BRDA" =&gt; {</span>
+<span class="">  |   62|  49.1k|                    ensure!(f.len() == 4, "branch");</span>
+<span class="">  |   63|  49.1k|                    *c.branches</span>
+<span class="">  |   64|  49.1k|                        .entry(format!("{}:{}", file, f[..3].join(",")))</span>
+<span class="">  |   65|  49.1k|                        .or_default() |= f[3] != "-" &amp;&amp; f[3].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">  |                                                                      ^49.1k^49.1k        ^0</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (65:42): [True: 49.1k, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   66|       |                }</span>
+<span class="">  |   67|       |                _ =&gt; {</span>
+<span class="">  |   68|      1|                    *c.functions</span>
+<span class="">  |   69|      1|                        .entry(format!("{}:{}", file, f[1..].join(",")))</span>
+<span class="">  |   70|      1|                        .or_default() |= f[0].parse::&lt;u64&gt;()? &gt; 0</span>
+<span class="">  |                                                                          ^0</span>
+<span class="">  |   71|       |                }</span>
+<span class="">  |   72|       |            }</span>
+<span class="">  |   73|       |        }</span>
+<span class="">  |   74|       |    }</span>
+<span class="">  |   75|  8.19k|    ensure!(!c.lines.is_empty(), "no line metrics");</span>
+<span class="">  |   76|  8.19k|    Ok(c)</span>
+<span class="">  |   77|  8.20k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCseFaQei9HZBH_22hanaden_utcrs_coverage5parse</span>
+<span class="">  ------------------</span>
+<span class="hit">   78|      7|pub fn summary(c: &amp;Coverage) -&gt; serde_json::Value {</span>
+<span class="hit">   79|      7|    let mut v = serde_json::json!({});</span>
+<span class="hit">   80|     21|    for (k, m) in [</span>
+<span class="hit">   81|      7|        ("lines", &amp;c.lines),</span>
+<span class="hit">   82|      7|        ("branches", &amp;c.branches),</span>
+<span class="hit">   83|      7|        ("functions", &amp;c.functions),</span>
+<span class="hit">   84|      7|    ] {</span>
+<span class="hit">   85|     21|        let hits = m.values().filter(|&amp;&amp;x| x).count();</span>
+<span class="hit">   86|     21|        v[k] = serde_json::json!({"covered":hits,"total":m.len(),"percent":(!m.is_empty()).then(||hits as f64*100./m.len() as f64)})</span>
+<span class="">                                                                                                                ^4               ^4</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgOuJawUKhA6_22hanaden_utcrs_coverage7summarys_0B3_:</span>
+<span class="">  |   86|      4|        v[k] = serde_json::json!({"covered":hits,"total":m.len(),"percent":(!m.is_empty()).then(||hits as f64*100./m.len() as f64)})</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCseFaQei9HZBH_22hanaden_utcrs_coverage7summarys_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">   87|       |    }</span>
+<span class="hit">   88|      7|    v</span>
+<span class="hit">   89|      7|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsgOuJawUKhA6_22hanaden_utcrs_coverage7summary:</span>
+<span class="">  |   78|      7|pub fn summary(c: &amp;Coverage) -&gt; serde_json::Value {</span>
+<span class="">  |   79|      7|    let mut v = serde_json::json!({});</span>
+<span class="">  |   80|     21|    for (k, m) in [</span>
+<span class="">  |   81|      7|        ("lines", &amp;c.lines),</span>
+<span class="">  |   82|      7|        ("branches", &amp;c.branches),</span>
+<span class="">  |   83|      7|        ("functions", &amp;c.functions),</span>
+<span class="">  |   84|      7|    ] {</span>
+<span class="">  |   85|     21|        let hits = m.values().filter(|&amp;&amp;x| x).count();</span>
+<span class="">  |   86|     21|        v[k] = serde_json::json!({"covered":hits,"total":m.len(),"percent":(!m.is_empty()).then(||hits as f64*100./m.len() as f64)})</span>
+<span class="">  |   87|       |    }</span>
+<span class="">  |   88|      7|    v</span>
+<span class="">  |   89|      7|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCseFaQei9HZBH_22hanaden_utcrs_coverage7summary</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>storage/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>storage/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use anyhow::{Result, ensure};</span>
+<span class="">    3|       |pub use storage_api::*;</span>
+<span class="">    4|       |pub struct Db(rusqlite::Connection);</span>
+<span class="">    5|       |impl Db {</span>
+<span class="hit">    6|      8|    pub fn open(path: &amp;str) -&gt; Result&lt;Self&gt; {</span>
+<span class="hit">    7|      8|        let c = rusqlite::Connection::open(path)?;</span>
+<span class="">                                                              ^0</span>
+<span class="hit">    8|      8|        c.execute_batch(schema::DDL)?;</span>
+<span class="">                                                  ^0</span>
+<span class="hit">    9|      8|        Ok(Self(c))</span>
+<span class="hit">   10|      8|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB2_2Db4open:</span>
+<span class="">  |    6|      8|    pub fn open(path: &amp;str) -&gt; Result&lt;Self&gt; {</span>
+<span class="">  |    7|      8|        let c = rusqlite::Connection::open(path)?;</span>
+<span class="">  |                                                              ^0</span>
+<span class="">  |    8|      8|        c.execute_batch(schema::DDL)?;</span>
+<span class="">  |                                                  ^0</span>
+<span class="">  |    9|      8|        Ok(Self(c))</span>
+<span class="">  |   10|      8|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB2_2Db4open</span>
+<span class="">  ------------------</span>
+<span class="hit">   11|      3|    pub fn list(&amp;self) -&gt; Result&lt;Vec&lt;String&gt;&gt; {</span>
+<span class="hit">   12|      3|        Ok(self</span>
+<span class="hit">   13|      3|            .0</span>
+<span class="hit">   14|      3|            .prepare("SELECT id FROM runs ORDER BY id")?</span>
+<span class="">                                                                     ^0</span>
+<span class="hit">   15|      3|            .query_map([], |r| r.get(0))?</span>
+<span class="">                                             ^2^2     ^0</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB4_2Db4list0B4_:</span>
+<span class="">  |   15|      2|            .query_map([], |r| r.get(0))?</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB4_2Db4list0B4_</span>
+<span class="">  ------------------</span>
+<span class="hit">   16|      3|            .collect::&lt;rusqlite::Result&lt;_&gt;&gt;()?)</span>
+<span class="">                                                           ^0</span>
+<span class="hit">   17|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB2_2Db4list:</span>
+<span class="">  |   11|      3|    pub fn list(&amp;self) -&gt; Result&lt;Vec&lt;String&gt;&gt; {</span>
+<span class="">  |   12|      3|        Ok(self</span>
+<span class="">  |   13|      3|            .0</span>
+<span class="">  |   14|      3|            .prepare("SELECT id FROM runs ORDER BY id")?</span>
+<span class="">  |                                                                     ^0</span>
+<span class="">  |   15|      3|            .query_map([], |r| r.get(0))?</span>
+<span class="">  |                                                      ^0</span>
+<span class="">  |   16|      3|            .collect::&lt;rusqlite::Result&lt;_&gt;&gt;()?)</span>
+<span class="">  |                                                           ^0</span>
+<span class="">  |   17|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB2_2Db4list</span>
+<span class="">  ------------------</span>
+<span class="hit">   18|      2|    pub fn promote(&amp;self, name: &amp;str, id: &amp;str) -&gt; Result&lt;()&gt; {</span>
+<span class="hit">   19|      2|        self.load(id)?;</span>
+<span class="">                                   ^0</span>
+<span class="hit">   20|      2|        self.0</span>
+<span class="hit">   21|      2|            .execute("INSERT INTO baselines VALUES(?,?)", [name, id])?;</span>
+<span class="">                                                                                   ^1</span>
+<span class="hit">   22|      1|        Ok(())</span>
+<span class="hit">   23|      2|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB2_2Db7promote:</span>
+<span class="">  |   18|      2|    pub fn promote(&amp;self, name: &amp;str, id: &amp;str) -&gt; Result&lt;()&gt; {</span>
+<span class="">  |   19|      2|        self.load(id)?;</span>
+<span class="">  |                                   ^0</span>
+<span class="">  |   20|      2|        self.0</span>
+<span class="">  |   21|      2|            .execute("INSERT INTO baselines VALUES(?,?)", [name, id])?;</span>
+<span class="">  |                                                                                   ^1</span>
+<span class="">  |   22|      1|        Ok(())</span>
+<span class="">  |   23|      2|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB2_2Db7promote</span>
+<span class="">  ------------------</span>
+<span class="hit">   24|      1|    pub fn baseline(&amp;self, name: &amp;str) -&gt; Result&lt;String&gt; {</span>
+<span class="hit">   25|      1|        self.load(</span>
+<span class="hit">   26|      1|            &amp;self</span>
+<span class="hit">   27|      1|                .0</span>
+<span class="hit">   28|      1|                .query_row("SELECT id FROM baselines WHERE name=?", [name], |r| {</span>
+<span class="hit">   29|      1|                    r.get::&lt;_, String&gt;(0)</span>
+<span class="hit">   30|      1|                })?,</span>
+<span class="">                                ^0</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB4_2Db8baseline0B4_:</span>
+<span class="">  |   28|      1|                .query_row("SELECT id FROM baselines WHERE name=?", [name], |r| {</span>
+<span class="">  |   29|      1|                    r.get::&lt;_, String&gt;(0)</span>
+<span class="">  |   30|      1|                })?,</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB4_2Db8baseline0B4_</span>
+<span class="">  ------------------</span>
+<span class="">   31|       |        )</span>
+<span class="hit">   32|      1|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsjeJkYn4D2CD_21hanaden_utcrs_storageNtB2_2Db8baseline:</span>
+<span class="">  |   24|      1|    pub fn baseline(&amp;self, name: &amp;str) -&gt; Result&lt;String&gt; {</span>
+<span class="">  |   25|      1|        self.load(</span>
+<span class="">  |   26|      1|            &amp;self</span>
+<span class="">  |   27|      1|                .0</span>
+<span class="">  |   28|      1|                .query_row("SELECT id FROM baselines WHERE name=?", [name], |r| {</span>
+<span class="">  |   29|       |                    r.get::&lt;_, String&gt;(0)</span>
+<span class="">  |   30|      0|                })?,</span>
+<span class="">  |   31|       |        )</span>
+<span class="">  |   32|      1|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCsbVnfxhNaRET_21hanaden_utcrs_storageNtB2_2Db8baseline</span>
+<span class="">  ------------------</span>
+<span class="">   33|       |}</span>
+<span class="">   34|       |impl Archive for Db {</span>
+<span class="hit">   35|      2|    fn save(&amp;self, id: &amp;str, raw: &amp;str) -&gt; Result&lt;()&gt; {</span>
+<span class="hit">   36|      2|        evidence::replay(raw)?;</span>
+<span class="">                                           ^0</span>
+<span class="hit">   37|      2|        ensure!(evidence::parse(raw)?[0].run_id == id, "id");</span>
+<span class="">                                                  ^0</span>
+<span class="hit">   38|      2|        self.0.execute(</span>
+<span class="hit">   39|      2|            "INSERT OR IGNORE INTO runs VALUES(?,?,?)",</span>
+<span class="hit">   40|      2|            [id, &amp;evidence::digest(raw.as_bytes()), raw],</span>
+<span class="miss">   41|      0|        )?;</span>
+<span class="hit">   42|      2|        ensure!(self.load(id)? == raw, "conflict");</span>
+<span class="">                                           ^0</span>
+<span class="hit">   43|      2|        Ok(())</span>
+<span class="hit">   44|      2|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvXs_CsjeJkYn4D2CD_21hanaden_utcrs_storageNtB4_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4save:</span>
+<span class="">  |   35|      2|    fn save(&amp;self, id: &amp;str, raw: &amp;str) -&gt; Result&lt;()&gt; {</span>
+<span class="">  |   36|      2|        evidence::replay(raw)?;</span>
+<span class="">  |                                           ^0</span>
+<span class="">  |   37|      2|        ensure!(evidence::parse(raw)?[0].run_id == id, "id");</span>
+<span class="">  |                                                  ^0</span>
+<span class="">  |   38|      2|        self.0.execute(</span>
+<span class="">  |   39|      2|            "INSERT OR IGNORE INTO runs VALUES(?,?,?)",</span>
+<span class="">  |   40|      2|            [id, &amp;evidence::digest(raw.as_bytes()), raw],</span>
+<span class="">  |   41|      0|        )?;</span>
+<span class="">  |   42|      2|        ensure!(self.load(id)? == raw, "conflict");</span>
+<span class="">  |                                           ^0</span>
+<span class="">  |   43|      2|        Ok(())</span>
+<span class="">  |   44|      2|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvXs_CsbVnfxhNaRET_21hanaden_utcrs_storageNtB4_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4save</span>
+<span class="">  ------------------</span>
+<span class="hit">   45|      8|    fn load(&amp;self, id: &amp;str) -&gt; Result&lt;String&gt; {</span>
+<span class="hit">   46|      8|        let (d, s): (String, String) =</span>
+<span class="hit">   47|      8|            self.0</span>
+<span class="hit">   48|      8|                .query_row("SELECT digest,raw FROM runs WHERE id=?", [id], |r| {</span>
+<span class="hit">   49|      8|                    Ok((r.get(0)?, r.get(1)?))</span>
+<span class="">                                              ^0         ^0</span>
+<span class="hit">   50|      8|                })?;</span>
+<span class="">                                ^0</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvXs_CsjeJkYn4D2CD_21hanaden_utcrs_storageNtB6_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4load0B6_:</span>
+<span class="">  |   48|      8|                .query_row("SELECT digest,raw FROM runs WHERE id=?", [id], |r| {</span>
+<span class="">  |   49|      8|                    Ok((r.get(0)?, r.get(1)?))</span>
+<span class="">  |                                              ^0         ^0</span>
+<span class="">  |   50|      8|                })?;</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvXs_CsbVnfxhNaRET_21hanaden_utcrs_storageNtB6_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4load0B6_</span>
+<span class="">  ------------------</span>
+<span class="hit">   51|      8|        ensure!(evidence::digest(s.as_bytes()) == d, "digest");</span>
+<span class="hit">   52|      8|        Ok(s)</span>
+<span class="hit">   53|      8|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvXs_CsjeJkYn4D2CD_21hanaden_utcrs_storageNtB4_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4load:</span>
+<span class="">  |   45|      8|    fn load(&amp;self, id: &amp;str) -&gt; Result&lt;String&gt; {</span>
+<span class="">  |   46|      8|        let (d, s): (String, String) =</span>
+<span class="">  |   47|      8|            self.0</span>
+<span class="">  |   48|      8|                .query_row("SELECT digest,raw FROM runs WHERE id=?", [id], |r| {</span>
+<span class="">  |   49|       |                    Ok((r.get(0)?, r.get(1)?))</span>
+<span class="">  |   50|      0|                })?;</span>
+<span class="">  |   51|      8|        ensure!(evidence::digest(s.as_bytes()) == d, "digest");</span>
+<span class="">  |   52|      8|        Ok(s)</span>
+<span class="">  |   53|      8|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvXs_CsbVnfxhNaRET_21hanaden_utcrs_storageNtB4_2DbNtCs7DL0ka4Irns_25hanaden_utcrs_storage_api7Archive4load</span>
+<span class="">  ------------------</span>
+<span class="">   54|       |}</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

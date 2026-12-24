@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:envelope:v1.0.0",
+  "title": "UTCRS Envelope Schema",
+  "description": "The root stream envelope for routing multi-domain observability events.",
+  "type": "object",
+  "required": ["event_type", "schema_version", "timestamp_zulu", "run_id", "payload"],
+  "properties": {
+    "event_type": { "type": "string", "enum": ["RUN_START", "RUN_END", "TEST_START", "TEST_END", "LOG_EVENT", "HEARTBEAT", "SECURITY_FINDING", "QUALITY_ASSESSMENT", "COVERAGE_CHUNK", "PERFORMANCE_METRIC", "ARTIFACT_PROVENANCE"], "description": "The type of event being emitted. Dictates what payload is expected." },
+    "schema_version": { "type": "string", "description": "The URI of the schema version used to validate the payload." },
+    "timestamp_zulu": { "type": "string", "format": "date-time", "description": "ISO-8601 UTC timestamp of when the event occurred." },
+    "run_id": { "type": "string", "description": "Correlation ID tying all events to a single CI/CD run." },
+    "test_id": { "type": "string", "description": "Optional correlation ID tying an event directly to an executing test to prevent orphaned data." },
+    "payload": { "type": "object", "description": "The domain-specific data object governed by the schema_version." }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+Hanaden UTCRS
+Copyright © 2026 Frederick Bloom <devlabs@hanaden.com>
+SPDX-License-Identifier: AGPL-3.0-only
+
+This notice covers the first-party project, documentation, generated pages,
+fixtures, data and build outputs, including formats without comments.
+Redistribute this notice and LICENSE with corresponding source.
+Third-party software and its licenses remain with the original authors.
+See projects/reporting/impl/assets and the site template's own NOTICE.

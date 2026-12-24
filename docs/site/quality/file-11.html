@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>relay/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>relay/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |pub use relay_api::*;</span>
+<span class="hit">    3|      1|pub fn relay(</span>
+<span class="hit">    4|      1|    input: impl std::io::BufRead,</span>
+<span class="hit">    5|      1|    mut output: impl std::io::Write,</span>
+<span class="hit">    6|      1|) -&gt; anyhow::Result&lt;usize&gt; {</span>
+<span class="hit">    7|      1|    let mut n = 0;</span>
+<span class="hit">    8|      6|    for l in input.lines() {</span>
+<span class="">                           ^1    ^1</span>
+<span class="hit">    9|      6|        let s = l?;</span>
+<span class="">                               ^0</span>
+<span class="hit">   10|      6|        schema::validate(&amp;serde_json::from_str(&amp;s)?)?;</span>
+<span class="">                                                                ^0^0</span>
+<span class="hit">   11|      6|        writeln!(output, "{s}")?;</span>
+<span class="">                                             ^0</span>
+<span class="hit">   12|      6|        output.flush()?;</span>
+<span class="">                                    ^0</span>
+<span class="hit">   13|      6|        n += 1</span>
+<span class="">   14|       |    }</span>
+<span class="hit">   15|      1|    Ok(n)</span>
+<span class="hit">   16|      1|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RINvCsi7ypPi2gdZs_19hanaden_utcrs_relay5relayppEB2_</span>
+<span class="">  ------------------</span>
+<span class="">  | _RINvCsigYfcfCpspp_19hanaden_utcrs_relay5relayNtNtNtCsdpWVcD9M9e0_3std2io5stdio9StdinLockNtBJ_10StdoutLockECs7aOFanN5YnD_13hanaden_utcrs:</span>
+<span class="">  |    3|      1|pub fn relay(</span>
+<span class="">  |    4|      1|    input: impl std::io::BufRead,</span>
+<span class="">  |    5|      1|    mut output: impl std::io::Write,</span>
+<span class="">  |    6|      1|) -&gt; anyhow::Result&lt;usize&gt; {</span>
+<span class="">  |    7|      1|    let mut n = 0;</span>
+<span class="">  |    8|      6|    for l in input.lines() {</span>
+<span class="">  |                           ^1    ^1</span>
+<span class="">  |    9|      6|        let s = l?;</span>
+<span class="">  |                               ^0</span>
+<span class="">  |   10|      6|        schema::validate(&amp;serde_json::from_str(&amp;s)?)?;</span>
+<span class="">  |                                                                ^0^0</span>
+<span class="">  |   11|      6|        writeln!(output, "{s}")?;</span>
+<span class="">  |                                             ^0</span>
+<span class="">  |   12|      6|        output.flush()?;</span>
+<span class="">  |                                    ^0</span>
+<span class="">  |   13|      6|        n += 1</span>
+<span class="">  |   14|       |    }</span>
+<span class="">  |   15|      1|    Ok(n)</span>
+<span class="">  |   16|      1|}</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:performance:v1.0.0",
+  "title": "UTCRS Performance Schema",
+  "description": "Schema for raw load testing and benchmarking events (e.g., K6, JMeter).",
+  "type": "object",
+  "required": ["tool_name", "scenario_name", "metrics"],
+  "properties": {
+    "tool_name": { "type": "string", "description": "The name of the load testing tool (e.g., k6, jmeter, gatling)." },
+    "scenario_name": { "type": "string", "description": "The name of the load testing scenario or endpoint being tested." },
+    "metrics": {
+      "type": "object",
+      "description": "Aggregated performance metrics for this chunk or test.",
+      "properties": {
+        "requests_per_second": { "type": "number", "description": "Throughput measured in requests per second." },
+        "latency_p95_ms": { "type": "number", "description": "95th percentile latency in milliseconds." },
+        "latency_p99_ms": { "type": "number", "description": "99th percentile latency in milliseconds." },
+        "error_rate_percentage": { "type": "number", "description": "Percentage of requests that failed." },
+        "apdex_score": { "type": "number", "description": "Apdex score if calculated by the tool (0.0 to 1.0)." },
+        "virtual_users": { "type": "integer", "description": "Number of concurrent virtual users executing the scenario." }
+      }
+    }
+  },
+  "additionalProperties": false
+}

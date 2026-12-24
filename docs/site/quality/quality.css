@@ -1,0 +1,45 @@
+/* Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only */
+body{margin:0;color:#192f44;background:#fff;font:16px/1.45 system-ui}
+main,header div{margin:auto;width:min(1160px,93%);padding:12px 0}
+header{background:#142d44;border-bottom:4px solid #f8cf45}
+header div,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header a{color:#ffda50;font-weight:700}
+header a:first-child{margin-right:auto;color:white}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.18;overflow-wrap:anywhere}
+h2{font-size:1.3rem;border-bottom:2px solid #efc73b;padding-bottom:6px}
+a{color:#095680;text-decoration:underline;text-underline-offset:3px}
+nav{text-transform:capitalize;font-weight:650}
+.status{background:#fff2cf;border-left:4px solid #bd6e19;padding:10px;font-weight:650}
+.eyebrow,footer{font-size:13px;color:#526878;margin:1em 0}
+section{margin:26px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td,button,input,select{padding:7px 10px;text-align:left;border-bottom:1px solid #d1dde8}
+th,#list tr:first-child{background:#16334e;color:white}
+tr:nth-child(even){background:#eff5f8}
+tr:hover{background:#fff4ce}
+pre,.scroll,#list{max-width:100%;overflow:auto;margin:12px 0}
+pre{background:#f4f7fa;padding:12px;font:13px/1.6 monospace;tab-size:4}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-left:3px solid #bb4339;padding:8px;background:#fff8f4}
+summary{cursor:pointer;font-weight:600}
+.hit{background:#dff4e5}.miss{background:#ffe3dc!important;color:#8d2215}
+button,select,input{max-width:100%;border:1px solid #91a2b3;border-radius:4px;margin:5px 0;background:white;font:inherit}
+button:enabled{cursor:pointer;color:#075683}meter{accent-color:#168360}
+@media(max-width:650px){header div{gap:.7rem;font-size:14px}th,td{padding:6px}body{font-size:15px}nav{gap:.6rem}input{width:65%}#list td{overflow-wrap:anywhere}}
+body{background:#060b14;color:#d9e3ef;font-family:Inter,system-ui,sans-serif}
+header{background:#060b14;border-bottom:1px solid #233047}
+header a{text-decoration:none}main h1,main h2,main th{color:#f7faff}
+main p,main td,main summary,footer,.eyebrow{color:#c5d3e7}
+main .status{background:#302518;border-color:#f3b44a;color:#ffe0a5}
+main h2{border-color:#243247;padding-top:6px}
+main a{color:#55e9c8}main nav a{color:#ffd553;text-decoration:none}
+main tr:nth-child(even),details{background:#0d1525}
+main tr:hover{background:#152943}
+th,td{border-color:#263247;text-align:left}
+main table{background:#080f1b}
+main .miss td,main pre .miss{color:#6e1111}
+main pre{background:#101927;color:#d7e4f6}
+main pre .hit{color:#b7ffdf;background:#13352f}
+input,select,button{color:#102336}button:disabled{color:#707785}
+.scroll,#list{border-radius:6px}
+@media(max-width:550px){main table{font-size:12px}main th,main td{padding:6px 5px}main table td:first-child{min-width:6em}main p{margin-bottom:12px}}

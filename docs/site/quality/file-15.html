@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>suite/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>suite/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use model::*;</span>
+<span class="">    3|       |pub use suite_api::*;</span>
+<span class="hit">    4|  28.7k|pub fn fold(s: &amp;Suite, seen: &amp;Attempts) -&gt; Report {</span>
+<span class="hit">    5|  28.7k|    let mut r = Report {</span>
+<span class="hit">    6|  28.7k|        id: s.id.clone(),</span>
+<span class="hit">    7|  28.7k|        expected: s.tests.len(),</span>
+<span class="hit">    8|  28.7k|        ..Default::default()</span>
+<span class="hit">    9|  28.7k|    };</span>
+<span class="hit">   10|  28.7k|    for t in &amp;s.tests {</span>
+<span class="">                      ^25.0k</span>
+<span class="hit">   11|  25.0k|        let Some(v) = seen.get(&amp;t.id).filter(|v| !v.is_empty()) else {</span>
+<span class="">                               ^18.7k                           ^18.7k^18.7k</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCskZQguV7PLiC_19hanaden_utcrs_suite4fold0B3_:</span>
+<span class="">  |   11|  18.7k|        let Some(v) = seen.get(&amp;t.id).filter(|v| !v.is_empty()) else {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCs1ShsTN8QH88_19hanaden_utcrs_suite4fold0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (11:13): [True: 18.7k, False: 6.25k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (11:13): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   12|  6.25k|            r.missing.push(t.id.clone());</span>
+<span class="hit">   13|  6.25k|            continue;</span>
+<span class="">   14|       |        };</span>
+<span class="hit">   15|  18.7k|        r.attempts += v.len();</span>
+<span class="hit">   16|  18.7k|        for o in v {</span>
+<span class="">                               ^18.7k</span>
+<span class="hit">   17|  18.7k|            r.work_ms = r.work_ms.saturating_add(o.ms)</span>
+<span class="">   18|       |        }</span>
+<span class="hit">   19|  18.7k|        if v.len() &gt; 1 {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (19:12): [True: 2, False: 18.7k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (19:12): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   20|      2|            r.repeated.push(t.id.clone());</span>
+<span class="hit">   21|      4|            if v.iter().any(|x| x.status != v[0].status) {</span>
+<span class="">                             ^2       ^2</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCskZQguV7PLiC_19hanaden_utcrs_suite4folds_0B3_:</span>
+<span class="">  |   21|      4|            if v.iter().any(|x| x.status != v[0].status) {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCs1ShsTN8QH88_19hanaden_utcrs_suite4folds_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:16): [True: 1, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:16): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   22|      1|                r.flaky.push(t.id.clone())</span>
+<span class="hit">   23|      1|            }</span>
+<span class="hit">   24|  18.7k|        }</span>
+<span class="hit">   25|  18.7k|        match v[0].status {</span>
+<span class="hit">   26|  6.48k|            Status::Pass =&gt; r.passed += 1,</span>
+<span class="hit">   27|  6.14k|            Status::Fail =&gt; r.failed += 1,</span>
+<span class="hit">   28|  6.14k|            Status::Skip =&gt; r.skipped += 1,</span>
+<span class="miss">   29|      0|            Status::Error =&gt; r.errors += 1,</span>
+<span class="miss">   30|      0|            Status::Timeout =&gt; r.timeouts += 1,</span>
+<span class="">   31|       |        }</span>
+<span class="">   32|       |    }</span>
+<span class="hit">   33|  28.7k|    for c in &amp;s.suites {</span>
+<span class="">                      ^24.6k</span>
+<span class="hit">   34|  24.6k|        let x = fold(c, seen);</span>
+<span class="hit">   35|  24.6k|        r.expected += x.expected;</span>
+<span class="hit">   36|  24.6k|        r.passed += x.passed;</span>
+<span class="hit">   37|  24.6k|        r.failed += x.failed;</span>
+<span class="hit">   38|  24.6k|        r.skipped += x.skipped;</span>
+<span class="hit">   39|  24.6k|        r.errors += x.errors;</span>
+<span class="hit">   40|  24.6k|        r.timeouts += x.timeouts;</span>
+<span class="hit">   41|  24.6k|        r.attempts += x.attempts;</span>
+<span class="hit">   42|  24.6k|        r.work_ms = r.work_ms.saturating_add(x.work_ms);</span>
+<span class="hit">   43|  24.6k|        r.missing.extend_from_slice(&amp;x.missing);</span>
+<span class="hit">   44|  24.6k|        r.repeated.extend_from_slice(&amp;x.repeated);</span>
+<span class="hit">   45|  24.6k|        r.flaky.extend_from_slice(&amp;x.flaky);</span>
+<span class="hit">   46|  24.6k|        r.children.push(x)</span>
+<span class="">   47|       |    }</span>
+<span class="hit">   48|  28.7k|    r.ok = r.expected &gt; 0 &amp;&amp; r.expected == r.passed &amp;&amp; r.repeated.is_empty();</span>
+<span class="">                                           ^28.7k                    ^6.18k     ^6.18k</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (48:12): [True: 28.7k, False: 1]</span>
+<span class="">  |  Branch (48:30): [True: 6.18k, False: 22.5k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (48:12): [Folded - Ignored]</span>
+<span class="">  |  Branch (48:30): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   49|  28.7k|    r</span>
+<span class="hit">   50|  28.7k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCskZQguV7PLiC_19hanaden_utcrs_suite4fold:</span>
+<span class="">  |    4|  28.7k|pub fn fold(s: &amp;Suite, seen: &amp;Attempts) -&gt; Report {</span>
+<span class="">  |    5|  28.7k|    let mut r = Report {</span>
+<span class="">  |    6|  28.7k|        id: s.id.clone(),</span>
+<span class="">  |    7|  28.7k|        expected: s.tests.len(),</span>
+<span class="">  |    8|  28.7k|        ..Default::default()</span>
+<span class="">  |    9|  28.7k|    };</span>
+<span class="">  |   10|  28.7k|    for t in &amp;s.tests {</span>
+<span class="">  |                      ^25.0k</span>
+<span class="">  |   11|  25.0k|        let Some(v) = seen.get(&amp;t.id).filter(|v| !v.is_empty()) else {</span>
+<span class="">  |                               ^18.7k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (11:13): [True: 18.7k, False: 6.25k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   12|  6.25k|            r.missing.push(t.id.clone());</span>
+<span class="">  |   13|  6.25k|            continue;</span>
+<span class="">  |   14|       |        };</span>
+<span class="">  |   15|  18.7k|        r.attempts += v.len();</span>
+<span class="">  |   16|  18.7k|        for o in v {</span>
+<span class="">  |                               ^18.7k</span>
+<span class="">  |   17|  18.7k|            r.work_ms = r.work_ms.saturating_add(o.ms)</span>
+<span class="">  |   18|       |        }</span>
+<span class="">  |   19|  18.7k|        if v.len() &gt; 1 {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (19:12): [True: 2, False: 18.7k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   20|      2|            r.repeated.push(t.id.clone());</span>
+<span class="">  |   21|      2|            if v.iter().any(|x| x.status != v[0].status) {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (21:16): [True: 1, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   22|      1|                r.flaky.push(t.id.clone())</span>
+<span class="">  |   23|      1|            }</span>
+<span class="">  |   24|  18.7k|        }</span>
+<span class="">  |   25|  18.7k|        match v[0].status {</span>
+<span class="">  |   26|  6.48k|            Status::Pass =&gt; r.passed += 1,</span>
+<span class="">  |   27|  6.14k|            Status::Fail =&gt; r.failed += 1,</span>
+<span class="">  |   28|  6.14k|            Status::Skip =&gt; r.skipped += 1,</span>
+<span class="">  |   29|      0|            Status::Error =&gt; r.errors += 1,</span>
+<span class="">  |   30|      0|            Status::Timeout =&gt; r.timeouts += 1,</span>
+<span class="">  |   31|       |        }</span>
+<span class="">  |   32|       |    }</span>
+<span class="">  |   33|  28.7k|    for c in &amp;s.suites {</span>
+<span class="">  |                      ^24.6k</span>
+<span class="">  |   34|  24.6k|        let x = fold(c, seen);</span>
+<span class="">  |   35|  24.6k|        r.expected += x.expected;</span>
+<span class="">  |   36|  24.6k|        r.passed += x.passed;</span>
+<span class="">  |   37|  24.6k|        r.failed += x.failed;</span>
+<span class="">  |   38|  24.6k|        r.skipped += x.skipped;</span>
+<span class="">  |   39|  24.6k|        r.errors += x.errors;</span>
+<span class="">  |   40|  24.6k|        r.timeouts += x.timeouts;</span>
+<span class="">  |   41|  24.6k|        r.attempts += x.attempts;</span>
+<span class="">  |   42|  24.6k|        r.work_ms = r.work_ms.saturating_add(x.work_ms);</span>
+<span class="">  |   43|  24.6k|        r.missing.extend_from_slice(&amp;x.missing);</span>
+<span class="">  |   44|  24.6k|        r.repeated.extend_from_slice(&amp;x.repeated);</span>
+<span class="">  |   45|  24.6k|        r.flaky.extend_from_slice(&amp;x.flaky);</span>
+<span class="">  |   46|  24.6k|        r.children.push(x)</span>
+<span class="">  |   47|       |    }</span>
+<span class="">  |   48|  28.7k|    r.ok = r.expected &gt; 0 &amp;&amp; r.expected == r.passed &amp;&amp; r.repeated.is_empty();</span>
+<span class="">  |                                           ^28.7k                    ^6.18k     ^6.18k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (48:12): [True: 28.7k, False: 1]</span>
+<span class="">  |  |  Branch (48:30): [True: 6.18k, False: 22.5k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   49|  28.7k|    r</span>
+<span class="">  |   50|  28.7k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCs1ShsTN8QH88_19hanaden_utcrs_suite4fold</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

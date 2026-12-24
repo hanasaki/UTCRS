@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:log:v1.0.0",
+  "title": "UTCRS Log Event Schema",
+  "description": "Schema for live trace/debug/info/warn/error logging during execution. These logs also serve as heartbeats to prevent systems from hanging on orphaned tests.",
+  "type": "object",
+  "required": [
+    "level",
+    "message"
+  ],
+  "properties": {
+    "level": {
+      "type": "string",
+      "enum": [
+        "TRACE",
+        "DEBUG",
+        "INFO",
+        "WARN",
+        "ERROR"
+      ],
+      "description": "The severity level of the log."
+    },
+    "message": {
+      "type": "string",
+      "description": "The actual log message payload."
+    },
+    "logger_name": {
+      "type": "string",
+      "description": "The component, class, or service that emitted the log."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>regression/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>regression/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use model::*;</span>
+<span class="">    3|       |pub use regression_api::*;</span>
+<span class="hit">    4|  4.10k|pub fn compare(old: &amp;[Observation], new: &amp;[Observation]) -&gt; Delta {</span>
+<span class="hit">    5|  8.20k|    fn index(v: &amp;[Observation]) -&gt; std::collections::BTreeMap&lt;String, Status&gt; {</span>
+<span class="hit">    6|  8.20k|        let mut m = std::collections::BTreeMap::new();</span>
+<span class="hit">    7|  49.1k|        for o in v {</span>
+<span class="">                               ^8.20k</span>
+<span class="hit">    8|  49.1k|            m.entry(o.id.clone())</span>
+<span class="hit">    9|  49.1k|                .and_modify(|x| *x = Status::Error)</span>
+<span class="">                                                   ^2</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvNvCs7OxW72Vib04_24hanaden_utcrs_regression7compare5index0B5_:</span>
+<span class="">  |    9|      2|                .and_modify(|x| *x = Status::Error)</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvNvCsaz7cM0wwN1F_24hanaden_utcrs_regression7compare5index0B5_</span>
+<span class="">  ------------------</span>
+<span class="hit">   10|  49.1k|                .or_insert(o.status);</span>
+<span class="">   11|       |        }</span>
+<span class="hit">   12|  8.20k|        m</span>
+<span class="hit">   13|  8.20k|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvNvCs7OxW72Vib04_24hanaden_utcrs_regression7compare5index:</span>
+<span class="">  |    5|  8.20k|    fn index(v: &amp;[Observation]) -&gt; std::collections::BTreeMap&lt;String, Status&gt; {</span>
+<span class="">  |    6|  8.20k|        let mut m = std::collections::BTreeMap::new();</span>
+<span class="">  |    7|  49.1k|        for o in v {</span>
+<span class="">  |                               ^8.20k</span>
+<span class="">  |    8|  49.1k|            m.entry(o.id.clone())</span>
+<span class="">  |    9|  49.1k|                .and_modify(|x| *x = Status::Error)</span>
+<span class="">  |   10|  49.1k|                .or_insert(o.status);</span>
+<span class="">  |   11|       |        }</span>
+<span class="">  |   12|  8.20k|        m</span>
+<span class="">  |   13|  8.20k|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvNvCsaz7cM0wwN1F_24hanaden_utcrs_regression7compare5index</span>
+<span class="">  ------------------</span>
+<span class="hit">   14|  4.10k|    let (a, b) = (index(old), index(new));</span>
+<span class="hit">   15|  4.10k|    let mut d = Delta::default();</span>
+<span class="hit">   16|  24.5k|    for (id, x) in &amp;a {</span>
+<span class="">                                 ^4.10k</span>
+<span class="hit">   17|  24.5k|        match b.get(id) {</span>
+<span class="hit">   18|      3|            None =&gt; d.removed.push(id.clone()),</span>
+<span class="hit">   19|  24.5k|            Some(y) if x != y =&gt; {</span>
+<span class="">                               ^12.2k     ^12.2k</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (19:24): [True: 12.2k, False: 12.2k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (19:24): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   20|  12.2k|                d.changed.push(id.clone());</span>
+<span class="hit">   21|  12.2k|                if *x == Status::Pass {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:20): [True: 6.14k, False: 6.14k]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:20): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   22|  6.14k|                    d.regressed.push(id.clone())</span>
+<span class="hit">   23|  6.14k|                } else if *y == Status::Pass {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (23:27): [True: 6.14k, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (23:27): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   24|  6.14k|                    d.fixed.push(id.clone())</span>
+<span class="hit">   25|      1|                }</span>
+<span class="">   26|       |            }</span>
+<span class="hit">   27|  12.2k|            _ =&gt; (),</span>
+<span class="">   28|       |        }</span>
+<span class="">   29|       |    }</span>
+<span class="hit">   30|  24.5k|    d.added = b.into_keys().filter(|id| !a.contains_key(id)).collect();</span>
+<span class="">                  ^4.10k    ^4.10k^4.10k      ^4.10k                           ^4.10k</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCs7OxW72Vib04_24hanaden_utcrs_regression7compare0B3_:</span>
+<span class="">  |   30|  24.5k|    d.added = b.into_keys().filter(|id| !a.contains_key(id)).collect();</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsaz7cM0wwN1F_24hanaden_utcrs_regression7compare0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   31|  4.10k|    d</span>
+<span class="hit">   32|  4.10k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCs7OxW72Vib04_24hanaden_utcrs_regression7compare:</span>
+<span class="">  |    4|  4.10k|pub fn compare(old: &amp;[Observation], new: &amp;[Observation]) -&gt; Delta {</span>
+<span class="">  |    5|       |    fn index(v: &amp;[Observation]) -&gt; std::collections::BTreeMap&lt;String, Status&gt; {</span>
+<span class="">  |    6|       |        let mut m = std::collections::BTreeMap::new();</span>
+<span class="">  |    7|       |        for o in v {</span>
+<span class="">  |    8|       |            m.entry(o.id.clone())</span>
+<span class="">  |    9|       |                .and_modify(|x| *x = Status::Error)</span>
+<span class="">  |   10|       |                .or_insert(o.status);</span>
+<span class="">  |   11|       |        }</span>
+<span class="">  |   12|       |        m</span>
+<span class="">  |   13|       |    }</span>
+<span class="">  |   14|  4.10k|    let (a, b) = (index(old), index(new));</span>
+<span class="">  |   15|  4.10k|    let mut d = Delta::default();</span>
+<span class="">  |   16|  24.5k|    for (id, x) in &amp;a {</span>
+<span class="">  |                                 ^4.10k</span>
+<span class="">  |   17|  24.5k|        match b.get(id) {</span>
+<span class="">  |   18|      3|            None =&gt; d.removed.push(id.clone()),</span>
+<span class="">  |   19|  24.5k|            Some(y) if x != y =&gt; {</span>
+<span class="">  |                               ^12.2k     ^12.2k</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (19:24): [True: 12.2k, False: 12.2k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   20|  12.2k|                d.changed.push(id.clone());</span>
+<span class="">  |   21|  12.2k|                if *x == Status::Pass {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (21:20): [True: 6.14k, False: 6.14k]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   22|  6.14k|                    d.regressed.push(id.clone())</span>
+<span class="">  |   23|  6.14k|                } else if *y == Status::Pass {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (23:27): [True: 6.14k, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   24|  6.14k|                    d.fixed.push(id.clone())</span>
+<span class="">  |   25|      1|                }</span>
+<span class="">  |   26|       |            }</span>
+<span class="">  |   27|  12.2k|            _ =&gt; (),</span>
+<span class="">  |   28|       |        }</span>
+<span class="">  |   29|       |    }</span>
+<span class="">  |   30|  4.10k|    d.added = b.into_keys().filter(|id| !a.contains_key(id)).collect();</span>
+<span class="">  |   31|  4.10k|    d</span>
+<span class="">  |   32|  4.10k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsaz7cM0wwN1F_24hanaden_utcrs_regression7compare</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

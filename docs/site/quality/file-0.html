@@ -1,0 +1,549 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>adapter/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>adapter/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |pub use adapter_api::*;</span>
+<span class="">    3|       |use anyhow::{Context, Result, ensure};</span>
+<span class="">    4|       |use model::*;</span>
+<span class="">    5|       |use serde_json::Value;</span>
+<span class="hit">    6|      7|fn status(s: &amp;str) -&gt; Result&lt;Status&gt; {</span>
+<span class="hit">    7|      7|    Ok(match s.to_ascii_lowercase().as_str() {</span>
+<span class="hit">    8|      7|        "ok" | "pass" | "passed" | "success" =&gt; Status::Pass,</span>
+<span class="">                             ^6       ^4         ^4           ^3</span>
+<span class="hit">    9|      4|        "fail" | "failed" | "failure" =&gt; Status::Fail,</span>
+<span class="">                                          ^2           ^2</span>
+<span class="hit">   10|      2|        "ignored" | "skip" | "skipped" | "notexecuted" =&gt; Status::Skip,</span>
+<span class="">                                                                        ^1</span>
+<span class="hit">   11|      1|        "timeout" =&gt; Status::Timeout,</span>
+<span class="">                                   ^0</span>
+<span class="hit">   12|      1|        "error" | "aborted" =&gt; Status::Error,</span>
+<span class="">                                             ^0</span>
+<span class="hit">   13|      1|        _ =&gt; anyhow::bail!("unknown outcome {s}"),</span>
+<span class="">   14|       |    })</span>
+<span class="hit">   15|      7|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6status:</span>
+<span class="">  |    6|      7|fn status(s: &amp;str) -&gt; Result&lt;Status&gt; {</span>
+<span class="">  |    7|      7|    Ok(match s.to_ascii_lowercase().as_str() {</span>
+<span class="">  |    8|      7|        "ok" | "pass" | "passed" | "success" =&gt; Status::Pass,</span>
+<span class="">  |                             ^6       ^4         ^4           ^3</span>
+<span class="">  |    9|      4|        "fail" | "failed" | "failure" =&gt; Status::Fail,</span>
+<span class="">  |                                          ^2           ^2</span>
+<span class="">  |   10|      2|        "ignored" | "skip" | "skipped" | "notexecuted" =&gt; Status::Skip,</span>
+<span class="">  |                                                                        ^1</span>
+<span class="">  |   11|      1|        "timeout" =&gt; Status::Timeout,</span>
+<span class="">  |                                   ^0</span>
+<span class="">  |   12|      1|        "error" | "aborted" =&gt; Status::Error,</span>
+<span class="">  |                                             ^0</span>
+<span class="">  |   13|      1|        _ =&gt; anyhow::bail!("unknown outcome {s}"),</span>
+<span class="">  |   14|       |    })</span>
+<span class="">  |   15|      7|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6status</span>
+<span class="">  ------------------</span>
+<span class="hit">   16|     20|pub fn decode(fmt: &amp;str, s: &amp;str) -&gt; Result&lt;Vec&lt;Observation&gt;&gt; {</span>
+<span class="hit">   17|     20|    let mut v = vec![];</span>
+<span class="hit">   18|     20|    match fmt {</span>
+<span class="hit">   19|     20|        "junit" | "trx" =&gt; {</span>
+<span class="">                                ^18</span>
+<span class="hit">   20|      4|            let d = roxmltree::Document::parse(s)?;</span>
+<span class="">                              ^3                               ^1</span>
+<span class="hit">   21|      7|            for n in d</span>
+<span class="">                                   ^3</span>
+<span class="hit">   22|      3|                .descendants()</span>
+<span class="hit">   23|     21|                .filter(|n| n.has_tag_name("testcase") || n.has_tag_name("UnitTestResult"))</span>
+<span class="">                               ^3                                       ^15^15</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decode0B3_:</span>
+<span class="">  |   23|     21|                .filter(|n| n.has_tag_name("testcase") || n.has_tag_name("UnitTestResult"))</span>
+<span class="">  |                                                                        ^15^15</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (23:29): [True: 6, False: 15]</span>
+<span class="">  |  ------------------</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decode0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (23:29): [True: 6, False: 15]</span>
+<span class="">  |  Branch (23:29): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">   24|       |            {</span>
+<span class="hit">   25|      7|                let name = n</span>
+<span class="hit">   26|      7|                    .attribute("name")</span>
+<span class="hit">   27|      7|                    .or_else(|| n.attribute("testName"))</span>
+<span class="">                                              ^1^1</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes_0B3_:</span>
+<span class="">  |   27|      1|                    .or_else(|| n.attribute("testName"))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   28|      7|                    .context("test name")?;</span>
+<span class="">                                                       ^0</span>
+<span class="hit">   29|      7|                let id = n</span>
+<span class="hit">   30|      7|                    .attribute("classname")</span>
+<span class="hit">   31|      7|                    .map_or(name.into(), |x| format!("{x}::{name}"));</span>
+<span class="">                                                           ^0</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes0_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes0_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   32|      7|                let st = if n.has_tag_name("UnitTestResult") {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (32:29): [True: 1, False: 6]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (32:29): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   33|      1|                    status(n.attribute("outcome").context("outcome")?)?</span>
+<span class="">                                                                                  ^0^0</span>
+<span class="hit">   34|      8|                } else if n.children().any(|x| x.has_tag_name("error")) {</span>
+<span class="">                                        ^6           ^6</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes1_0B3_:</span>
+<span class="">  |   34|      8|                } else if n.children().any(|x| x.has_tag_name("error")) {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes1_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (34:27): [True: 1, False: 5]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (34:27): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   35|      1|                    Status::Error</span>
+<span class="hit">   36|      6|                } else if n.children().any(|x| x.has_tag_name("failure")) {</span>
+<span class="">                                        ^5           ^5</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes2_0B3_:</span>
+<span class="">  |   36|      6|                } else if n.children().any(|x| x.has_tag_name("failure")) {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes2_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (36:27): [True: 1, False: 4]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (36:27): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   37|      1|                    Status::Fail</span>
+<span class="hit">   38|      4|                } else if n.children().any(|x| x.has_tag_name("skipped")) {</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes3_0B3_:</span>
+<span class="">  |   38|      4|                } else if n.children().any(|x| x.has_tag_name("skipped")) {</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes3_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (38:27): [True: 1, False: 3]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (38:27): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   39|      1|                    Status::Skip</span>
+<span class="">   40|       |                } else {</span>
+<span class="hit">   41|      3|                    Status::Pass</span>
+<span class="">   42|       |                };</span>
+<span class="hit">   43|      7|                let mut o = Observation::new(&amp;id, st);</span>
+<span class="hit">   44|      7|                if let Some(t) = n.attribute("time") {</span>
+<span class="">                                          ^6</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (44:24): [True: 6, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (44:24): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   45|      6|                    o.ms = (t.parse::&lt;f64&gt;()? * 1000.).round() as u64</span>
+<span class="">                                                          ^0</span>
+<span class="hit">   46|      1|                }</span>
+<span class="hit">   47|      7|                v.push(o)</span>
+<span class="">   48|       |            }</span>
+<span class="">   49|       |        }</span>
+<span class="hit">   50|     16|        "tap" | "bats" =&gt; {</span>
+<span class="">                              ^9</span>
+<span class="hit">   51|      8|            let mut plan = None;</span>
+<span class="hit">   52|     17|            for l in s.lines() {</span>
+<span class="">                                   ^8^8</span>
+<span class="hit">   53|     17|                if let Some(p) = l.strip_prefix("1..") {</span>
+<span class="">                                          ^8</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (53:24): [True: 8, False: 9]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (53:24): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   54|      8|                    ensure!(plan.is_none(), "duplicate plan");</span>
+<span class="">   55|       |                    plan = Some(</span>
+<span class="hit">   56|      7|                        p.split_whitespace()</span>
+<span class="hit">   57|      7|                            .next()</span>
+<span class="hit">   58|      7|                            .context("plan")?</span>
+<span class="">                                                          ^0</span>
+<span class="hit">   59|      7|                            .parse::&lt;usize&gt;()?,</span>
+<span class="">                                                           ^0</span>
+<span class="">   60|       |                    );</span>
+<span class="hit">   61|      7|                    continue;</span>
+<span class="hit">   62|      9|                }</span>
+<span class="hit">   63|      9|                ensure!(!l.starts_with("Bail out!"), "bailout");</span>
+<span class="hit">   64|      8|                let (mut st, name) = if let Some(x) = l.strip_prefix("not ok ") {</span>
+<span class="">                                   ^7      ^7                  ^1</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (64:45): [True: 1, False: 7]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (64:45): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   65|      1|                    (Status::Fail, x)</span>
+<span class="hit">   66|      7|                } else if let Some(x) = l.strip_prefix("ok ") {</span>
+<span class="">                                                 ^6</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (66:31): [True: 6, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (66:31): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   67|      6|                    (Status::Pass, x)</span>
+<span class="">   68|       |                } else {</span>
+<span class="hit">   69|      1|                    continue;</span>
+<span class="">   70|       |                };</span>
+<span class="hit">   71|      7|                let (id, d) = name.split_once('#').unwrap_or((name, ""));</span>
+<span class="hit">   72|      7|                if d.trim().to_lowercase().starts_with("skip") {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (72:20): [True: 1, False: 6]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (72:20): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   73|      1|                    st = Status::Skip</span>
+<span class="hit">   74|      6|                }</span>
+<span class="hit">   75|      7|                let id = id</span>
+<span class="hit">   76|      7|                    .split_once(' ')</span>
+<span class="hit">   77|      7|                    .filter(|(x, _)| x.parse::&lt;usize&gt;().is_ok())</span>
+<span class="">                                                   ^6                 ^6</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes4_0B3_:</span>
+<span class="">  |   77|      6|                    .filter(|(x, _)| x.parse::&lt;usize&gt;().is_ok())</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes4_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   78|      7|                    .map_or(id, |(_, b)| b.trim_start_matches("- "));</span>
+<span class="">                                                       ^6^6</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes5_0B3_:</span>
+<span class="">  |   78|      6|                    .map_or(id, |(_, b)| b.trim_start_matches("- "));</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes5_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   79|      7|                v.push(Observation::new(id.trim(), st))</span>
+<span class="">   80|       |            }</span>
+<span class="hit">   81|      6|            ensure!(plan == Some(v.len()), "TAP plan mismatch")</span>
+<span class="">   82|       |        }</span>
+<span class="hit">   83|      8|        "cargo" =&gt; {</span>
+<span class="hit">   84|      4|            for l in s.lines() {</span>
+<span class="">                                   ^3^3</span>
+<span class="hit">   85|      4|                if let Some((id, x)) = l.strip_prefix("test ").and_then(|x| x.rsplit_once(" ... "))</span>
+<span class="">                                           ^3  ^3                                         ^3^3</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes6_0B3_:</span>
+<span class="">  |   85|      3|                if let Some((id, x)) = l.strip_prefix("test ").and_then(|x| x.rsplit_once(" ... "))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes6_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (85:24): [True: 3, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (85:24): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">   86|       |                {</span>
+<span class="hit">   87|      3|                    v.push(Observation::new(</span>
+<span class="">                                    ^2   ^2</span>
+<span class="hit">   88|      3|                        id,</span>
+<span class="hit">   89|      3|                        status(x.split_whitespace().next().context("cargo")?)?,</span>
+<span class="">                                                                                         ^0^1</span>
+<span class="">   90|       |                    ))</span>
+<span class="hit">   91|      1|                }</span>
+<span class="">   92|       |            }</span>
+<span class="">   93|       |        }</span>
+<span class="hit">   94|      5|        "ndjson" | "legacy" | "go" =&gt; {</span>
+<span class="">                                            ^3</span>
+<span class="hit">   95|     13|            for l in s.lines() {</span>
+<span class="">                                   ^4^4</span>
+<span class="hit">   96|     13|                let o: Value = serde_json::from_str(l)?;</span>
+<span class="">                                                                    ^0</span>
+<span class="hit">   97|     13|                if fmt == "go" {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (97:20): [True: 2, False: 11]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (97:20): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   98|      1|                    if let (Some(id), Some(x @ ("pass" | "skip" | "fail"))) =</span>
+<span class="">                                                                       ^0       ^0</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (98:28): [True: 1, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (98:28): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">   99|      2|                        (o["Test"].as_str(), o["Action"].as_str())</span>
+<span class="">  100|       |                    {</span>
+<span class="hit">  101|      1|                        v.push(Observation::new(id, status(x)?))</span>
+<span class="">                                                                           ^0</span>
+<span class="hit">  102|      1|                    }</span>
+<span class="hit">  103|      2|                    continue;</span>
+<span class="hit">  104|     11|                }</span>
+<span class="hit">  105|     11|                if o.get("event_type").is_some() &amp;&amp; o["event_type"] != "TEST_END" {</span>
+<span class="">                                                                  ^10</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (105:20): [True: 10, False: 1]</span>
+<span class="">  |  Branch (105:53): [True: 9, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (105:20): [Folded - Ignored]</span>
+<span class="">  |  Branch (105:53): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="hit">  106|      9|                    continue;</span>
+<span class="hit">  107|      2|                }</span>
+<span class="hit">  108|      2|                let p = o.get("payload").unwrap_or(&amp;o);</span>
+<span class="hit">  109|      2|                let id = o["test_id"]</span>
+<span class="hit">  110|      2|                    .as_str()</span>
+<span class="hit">  111|      2|                    .or_else(|| p["id"].as_str())</span>
+<span class="">                                              ^0      ^0</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes7_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes7_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">  112|      2|                    .context("id")?;</span>
+<span class="">                                                ^0</span>
+<span class="hit">  113|      2|                let x = p["status"]</span>
+<span class="hit">  114|      2|                    .as_str()</span>
+<span class="hit">  115|      2|                    .or_else(|| p["outcome"].as_str())</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes8_0B3_:</span>
+<span class="">  |  115|      2|                    .or_else(|| p["outcome"].as_str())</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes8_0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">  116|      2|                    .context("status")?;</span>
+<span class="">                                                    ^0</span>
+<span class="hit">  117|      2|                v.push(Observation::new(id, status(x)?))</span>
+<span class="">                                                                   ^0</span>
+<span class="">  118|       |            }</span>
+<span class="">  119|       |        }</span>
+<span class="hit">  120|      1|        _ =&gt; anyhow::bail!("unknown format {fmt}"),</span>
+<span class="">  121|       |    }</span>
+<span class="hit">  122|     14|    ensure!(</span>
+<span class="hit">  123|     18|        !v.is_empty() &amp;&amp; v.iter().all(|x| !x.id.trim().is_empty()),</span>
+<span class="">                      ^14              ^13      ^13</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decodes9_0B3_:</span>
+<span class="">  |  123|     18|        !v.is_empty() &amp;&amp; v.iter().all(|x| !x.id.trim().is_empty()),</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decodes9_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (123:9): [True: 13, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (123:9): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  124|       |        "no named tests"</span>
+<span class="">  125|       |    );</span>
+<span class="hit">  126|     13|    Ok(v)</span>
+<span class="hit">  127|     20|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter6decode:</span>
+<span class="">  |   16|     20|pub fn decode(fmt: &amp;str, s: &amp;str) -&gt; Result&lt;Vec&lt;Observation&gt;&gt; {</span>
+<span class="">  |   17|     20|    let mut v = vec![];</span>
+<span class="">  |   18|     20|    match fmt {</span>
+<span class="">  |   19|     20|        "junit" | "trx" =&gt; {</span>
+<span class="">  |                                ^18</span>
+<span class="">  |   20|      4|            let d = roxmltree::Document::parse(s)?;</span>
+<span class="">  |                              ^3                               ^1</span>
+<span class="">  |   21|      7|            for n in d</span>
+<span class="">  |                                   ^3</span>
+<span class="">  |   22|      3|                .descendants()</span>
+<span class="">  |   23|      3|                .filter(|n| n.has_tag_name("testcase") || n.has_tag_name("UnitTestResult"))</span>
+<span class="">  |   24|       |            {</span>
+<span class="">  |   25|      7|                let name = n</span>
+<span class="">  |   26|      7|                    .attribute("name")</span>
+<span class="">  |   27|      7|                    .or_else(|| n.attribute("testName"))</span>
+<span class="">  |   28|      7|                    .context("test name")?;</span>
+<span class="">  |                                                       ^0</span>
+<span class="">  |   29|      7|                let id = n</span>
+<span class="">  |   30|      7|                    .attribute("classname")</span>
+<span class="">  |   31|      7|                    .map_or(name.into(), |x| format!("{x}::{name}"));</span>
+<span class="">  |   32|      7|                let st = if n.has_tag_name("UnitTestResult") {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (32:29): [True: 1, False: 6]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   33|      1|                    status(n.attribute("outcome").context("outcome")?)?</span>
+<span class="">  |                                                                                  ^0^0</span>
+<span class="">  |   34|      6|                } else if n.children().any(|x| x.has_tag_name("error")) {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (34:27): [True: 1, False: 5]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   35|      1|                    Status::Error</span>
+<span class="">  |   36|      5|                } else if n.children().any(|x| x.has_tag_name("failure")) {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (36:27): [True: 1, False: 4]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   37|      1|                    Status::Fail</span>
+<span class="">  |   38|      4|                } else if n.children().any(|x| x.has_tag_name("skipped")) {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (38:27): [True: 1, False: 3]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   39|      1|                    Status::Skip</span>
+<span class="">  |   40|       |                } else {</span>
+<span class="">  |   41|      3|                    Status::Pass</span>
+<span class="">  |   42|       |                };</span>
+<span class="">  |   43|      7|                let mut o = Observation::new(&amp;id, st);</span>
+<span class="">  |   44|      7|                if let Some(t) = n.attribute("time") {</span>
+<span class="">  |                                          ^6</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (44:24): [True: 6, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   45|      6|                    o.ms = (t.parse::&lt;f64&gt;()? * 1000.).round() as u64</span>
+<span class="">  |                                                          ^0</span>
+<span class="">  |   46|      1|                }</span>
+<span class="">  |   47|      7|                v.push(o)</span>
+<span class="">  |   48|       |            }</span>
+<span class="">  |   49|       |        }</span>
+<span class="">  |   50|     16|        "tap" | "bats" =&gt; {</span>
+<span class="">  |                              ^9</span>
+<span class="">  |   51|      8|            let mut plan = None;</span>
+<span class="">  |   52|     17|            for l in s.lines() {</span>
+<span class="">  |                                   ^8^8</span>
+<span class="">  |   53|     17|                if let Some(p) = l.strip_prefix("1..") {</span>
+<span class="">  |                                          ^8</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (53:24): [True: 8, False: 9]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   54|      8|                    ensure!(plan.is_none(), "duplicate plan");</span>
+<span class="">  |   55|       |                    plan = Some(</span>
+<span class="">  |   56|      7|                        p.split_whitespace()</span>
+<span class="">  |   57|      7|                            .next()</span>
+<span class="">  |   58|      7|                            .context("plan")?</span>
+<span class="">  |                                                          ^0</span>
+<span class="">  |   59|      7|                            .parse::&lt;usize&gt;()?,</span>
+<span class="">  |                                                           ^0</span>
+<span class="">  |   60|       |                    );</span>
+<span class="">  |   61|      7|                    continue;</span>
+<span class="">  |   62|      9|                }</span>
+<span class="">  |   63|      9|                ensure!(!l.starts_with("Bail out!"), "bailout");</span>
+<span class="">  |   64|      8|                let (mut st, name) = if let Some(x) = l.strip_prefix("not ok ") {</span>
+<span class="">  |                                   ^7      ^7                  ^1</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (64:45): [True: 1, False: 7]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   65|      1|                    (Status::Fail, x)</span>
+<span class="">  |   66|      7|                } else if let Some(x) = l.strip_prefix("ok ") {</span>
+<span class="">  |                                                 ^6</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (66:31): [True: 6, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   67|      6|                    (Status::Pass, x)</span>
+<span class="">  |   68|       |                } else {</span>
+<span class="">  |   69|      1|                    continue;</span>
+<span class="">  |   70|       |                };</span>
+<span class="">  |   71|      7|                let (id, d) = name.split_once('#').unwrap_or((name, ""));</span>
+<span class="">  |   72|      7|                if d.trim().to_lowercase().starts_with("skip") {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (72:20): [True: 1, False: 6]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   73|      1|                    st = Status::Skip</span>
+<span class="">  |   74|      6|                }</span>
+<span class="">  |   75|      7|                let id = id</span>
+<span class="">  |   76|      7|                    .split_once(' ')</span>
+<span class="">  |   77|      7|                    .filter(|(x, _)| x.parse::&lt;usize&gt;().is_ok())</span>
+<span class="">  |   78|      7|                    .map_or(id, |(_, b)| b.trim_start_matches("- "));</span>
+<span class="">  |   79|      7|                v.push(Observation::new(id.trim(), st))</span>
+<span class="">  |   80|       |            }</span>
+<span class="">  |   81|      6|            ensure!(plan == Some(v.len()), "TAP plan mismatch")</span>
+<span class="">  |   82|       |        }</span>
+<span class="">  |   83|      8|        "cargo" =&gt; {</span>
+<span class="">  |   84|      4|            for l in s.lines() {</span>
+<span class="">  |                                   ^3^3</span>
+<span class="">  |   85|      4|                if let Some((id, x)) = l.strip_prefix("test ").and_then(|x| x.rsplit_once(" ... "))</span>
+<span class="">  |                                           ^3  ^3</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (85:24): [True: 3, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   86|       |                {</span>
+<span class="">  |   87|      3|                    v.push(Observation::new(</span>
+<span class="">  |                                    ^2   ^2</span>
+<span class="">  |   88|      3|                        id,</span>
+<span class="">  |   89|      3|                        status(x.split_whitespace().next().context("cargo")?)?,</span>
+<span class="">  |                                                                                         ^0^1</span>
+<span class="">  |   90|       |                    ))</span>
+<span class="">  |   91|      1|                }</span>
+<span class="">  |   92|       |            }</span>
+<span class="">  |   93|       |        }</span>
+<span class="">  |   94|      5|        "ndjson" | "legacy" | "go" =&gt; {</span>
+<span class="">  |                                            ^3</span>
+<span class="">  |   95|     13|            for l in s.lines() {</span>
+<span class="">  |                                   ^4^4</span>
+<span class="">  |   96|     13|                let o: Value = serde_json::from_str(l)?;</span>
+<span class="">  |                                                                    ^0</span>
+<span class="">  |   97|     13|                if fmt == "go" {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (97:20): [True: 2, False: 11]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   98|      1|                    if let (Some(id), Some(x @ ("pass" | "skip" | "fail"))) =</span>
+<span class="">  |                                                                       ^0       ^0</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (98:28): [True: 1, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   99|      2|                        (o["Test"].as_str(), o["Action"].as_str())</span>
+<span class="">  |  100|       |                    {</span>
+<span class="">  |  101|      1|                        v.push(Observation::new(id, status(x)?))</span>
+<span class="">  |                                                                           ^0</span>
+<span class="">  |  102|      1|                    }</span>
+<span class="">  |  103|      2|                    continue;</span>
+<span class="">  |  104|     11|                }</span>
+<span class="">  |  105|     11|                if o.get("event_type").is_some() &amp;&amp; o["event_type"] != "TEST_END" {</span>
+<span class="">  |                                                                  ^10</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (105:20): [True: 10, False: 1]</span>
+<span class="">  |  |  Branch (105:53): [True: 9, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  106|      9|                    continue;</span>
+<span class="">  |  107|      2|                }</span>
+<span class="">  |  108|      2|                let p = o.get("payload").unwrap_or(&amp;o);</span>
+<span class="">  |  109|      2|                let id = o["test_id"]</span>
+<span class="">  |  110|      2|                    .as_str()</span>
+<span class="">  |  111|      2|                    .or_else(|| p["id"].as_str())</span>
+<span class="">  |  112|      2|                    .context("id")?;</span>
+<span class="">  |                                                ^0</span>
+<span class="">  |  113|      2|                let x = p["status"]</span>
+<span class="">  |  114|      2|                    .as_str()</span>
+<span class="">  |  115|      2|                    .or_else(|| p["outcome"].as_str())</span>
+<span class="">  |  116|      2|                    .context("status")?;</span>
+<span class="">  |                                                    ^0</span>
+<span class="">  |  117|      2|                v.push(Observation::new(id, status(x)?))</span>
+<span class="">  |                                                                   ^0</span>
+<span class="">  |  118|       |            }</span>
+<span class="">  |  119|       |        }</span>
+<span class="">  |  120|      1|        _ =&gt; anyhow::bail!("unknown format {fmt}"),</span>
+<span class="">  |  121|       |    }</span>
+<span class="">  |  122|     14|    ensure!(</span>
+<span class="">  |  123|     14|        !v.is_empty() &amp;&amp; v.iter().all(|x| !x.id.trim().is_empty()),</span>
+<span class="">  |                                       ^13      ^13</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (123:9): [True: 13, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  124|       |        "no named tests"</span>
+<span class="">  |  125|       |    );</span>
+<span class="">  |  126|     13|    Ok(v)</span>
+<span class="">  |  127|     20|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsd9OArpEeKMW_21hanaden_utcrs_adapter6decode</span>
+<span class="">  ------------------</span>
+<span class="hit">  128|      1|pub fn sarif(s: &amp;str) -&gt; Result&lt;Vec&lt;Value&gt;&gt; {</span>
+<span class="hit">  129|      1|    let d: Value = serde_json::from_str(s)?;</span>
+<span class="">                                                        ^0</span>
+<span class="hit">  130|      1|    let mut out = vec![];</span>
+<span class="hit">  131|      1|    for r in d["runs"].as_array().context("runs")? {</span>
+<span class="">                                                               ^0</span>
+<span class="hit">  132|      1|        out.extend_from_slice(r["results"].as_array().context("results")?)</span>
+<span class="">                                                                                      ^0</span>
+<span class="">  133|       |    }</span>
+<span class="hit">  134|      1|    Ok(out)</span>
+<span class="hit">  135|      1|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsgRwW4Xo8igS_21hanaden_utcrs_adapter5sarif:</span>
+<span class="">  |  128|      1|pub fn sarif(s: &amp;str) -&gt; Result&lt;Vec&lt;Value&gt;&gt; {</span>
+<span class="">  |  129|      1|    let d: Value = serde_json::from_str(s)?;</span>
+<span class="">  |                                                        ^0</span>
+<span class="">  |  130|      1|    let mut out = vec![];</span>
+<span class="">  |  131|      1|    for r in d["runs"].as_array().context("runs")? {</span>
+<span class="">  |                                                               ^0</span>
+<span class="">  |  132|      1|        out.extend_from_slice(r["results"].as_array().context("results")?)</span>
+<span class="">  |                                                                                      ^0</span>
+<span class="">  |  133|       |    }</span>
+<span class="">  |  134|      1|    Ok(out)</span>
+<span class="">  |  135|      1|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsd9OArpEeKMW_21hanaden_utcrs_adapter5sarif</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

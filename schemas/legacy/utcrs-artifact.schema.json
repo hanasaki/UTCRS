@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:artifact:v1.0.0",
+  "title": "UTCRS Artifact Schema",
+  "description": "Schema for raw supply-chain provenance events (SBOMs, binaries, docker images).",
+  "type": "object",
+  "required": ["artifact_type", "artifact_name", "sha256"],
+  "properties": {
+    "artifact_type": { "type": "string", "enum": ["binary", "docker_image", "sbom", "library", "archive"], "description": "The type of artifact produced by the pipeline." },
+    "artifact_name": { "type": "string", "description": "Name or tag of the artifact (e.g., 'myapp:v1.0.0' or 'bom.json')." },
+    "sha256": { "type": "string", "description": "Cryptographic hash to ensure supply-chain provenance." },
+    "uri": { "type": "string", "description": "Location where the artifact was published (e.g., AWS ECR URI, Nexus repo link)." },
+    "size_bytes": { "type": "integer", "description": "The final file size of the artifact." }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>reporting/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>reporting/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use model::*;</span>
+<span class="">    3|       |pub use reporting_api::*;</span>
+<span class="hit">    4|  4.11k|pub fn report(root: &amp;Suite, obs: &amp;[Observation]) -&gt; anyhow::Result&lt;Report&gt; {</span>
+<span class="hit">    5|  4.11k|    let inv = inventory::discover(root)?;</span>
+<span class="">                      ^4.11k                         ^1</span>
+<span class="hit">    6|  4.11k|    let mut seen = Attempts::new();</span>
+<span class="hit">    7|  18.7k|    for o in obs {</span>
+<span class="">                           ^4.11k</span>
+<span class="hit">    8|  18.7k|        seen.entry(o.id.clone()).or_default().push(o.clone())</span>
+<span class="">    9|       |    }</span>
+<span class="hit">   10|  4.11k|    let mut r = suite::fold(root, &amp;seen);</span>
+<span class="hit">   11|  4.11k|    r.unexpected = seen</span>
+<span class="hit">   12|  4.11k|        .into_keys()</span>
+<span class="hit">   13|  18.7k|        .filter(|id| !inv.contains_key(id))</span>
+<span class="">                       ^4.11k</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsePERdxdSeEm_23hanaden_utcrs_reporting6report0B3_:</span>
+<span class="">  |   13|  18.7k|        .filter(|id| !inv.contains_key(id))</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCslUDH8GoBJC3_23hanaden_utcrs_reporting6report0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   14|  4.11k|        .collect();</span>
+<span class="hit">   15|  4.11k|    r.ok &amp;= r.unexpected.is_empty();</span>
+<span class="hit">   16|  4.11k|    Ok(r)</span>
+<span class="hit">   17|  4.11k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsePERdxdSeEm_23hanaden_utcrs_reporting6report:</span>
+<span class="">  |    4|  4.11k|pub fn report(root: &amp;Suite, obs: &amp;[Observation]) -&gt; anyhow::Result&lt;Report&gt; {</span>
+<span class="">  |    5|  4.11k|    let inv = inventory::discover(root)?;</span>
+<span class="">  |                      ^4.11k                         ^1</span>
+<span class="">  |    6|  4.11k|    let mut seen = Attempts::new();</span>
+<span class="">  |    7|  18.7k|    for o in obs {</span>
+<span class="">  |                           ^4.11k</span>
+<span class="">  |    8|  18.7k|        seen.entry(o.id.clone()).or_default().push(o.clone())</span>
+<span class="">  |    9|       |    }</span>
+<span class="">  |   10|  4.11k|    let mut r = suite::fold(root, &amp;seen);</span>
+<span class="">  |   11|  4.11k|    r.unexpected = seen</span>
+<span class="">  |   12|  4.11k|        .into_keys()</span>
+<span class="">  |   13|  4.11k|        .filter(|id| !inv.contains_key(id))</span>
+<span class="">  |   14|  4.11k|        .collect();</span>
+<span class="">  |   15|  4.11k|    r.ok &amp;= r.unexpected.is_empty();</span>
+<span class="">  |   16|  4.11k|    Ok(r)</span>
+<span class="">  |   17|  4.11k|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCslUDH8GoBJC3_23hanaden_utcrs_reporting6report</span>
+<span class="">  ------------------</span>
+<span class="hit">   18|      5|pub fn junit(obs: &amp;[Observation]) -&gt; String {</span>
+<span class="hit">   19|     20|    fn esc(s: &amp;str) -&gt; String {</span>
+<span class="hit">   20|     20|        s.chars()</span>
+<span class="hit">   21|     38|            .filter(|c| !c.is_control())</span>
+<span class="">                           ^20</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvNvCsePERdxdSeEm_23hanaden_utcrs_reporting5junit3esc0B5_:</span>
+<span class="">  |   21|     38|            .filter(|c| !c.is_control())</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvNvCslUDH8GoBJC3_23hanaden_utcrs_reporting5junit3esc0B5_</span>
+<span class="">  ------------------</span>
+<span class="hit">   22|     20|            .collect::&lt;String&gt;()</span>
+<span class="hit">   23|     20|            .replace('&amp;', "&amp;amp;")</span>
+<span class="hit">   24|     20|            .replace('&lt;', "&amp;lt;")</span>
+<span class="hit">   25|     20|            .replace('&gt;', "&amp;gt;")</span>
+<span class="hit">   26|     20|            .replace('"', "&amp;quot;")</span>
+<span class="hit">   27|     20|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvNvCsePERdxdSeEm_23hanaden_utcrs_reporting5junit3esc:</span>
+<span class="">  |   19|     20|    fn esc(s: &amp;str) -&gt; String {</span>
+<span class="">  |   20|     20|        s.chars()</span>
+<span class="">  |   21|     20|            .filter(|c| !c.is_control())</span>
+<span class="">  |   22|     20|            .collect::&lt;String&gt;()</span>
+<span class="">  |   23|     20|            .replace('&amp;', "&amp;amp;")</span>
+<span class="">  |   24|     20|            .replace('&lt;', "&amp;lt;")</span>
+<span class="">  |   25|     20|            .replace('&gt;', "&amp;gt;")</span>
+<span class="">  |   26|     20|            .replace('"', "&amp;quot;")</span>
+<span class="">  |   27|     20|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvNvCslUDH8GoBJC3_23hanaden_utcrs_reporting5junit3esc</span>
+<span class="">  ------------------</span>
+<span class="hit">   28|      5|    let mut s = format!("&lt;testsuite name=\"UTCRS\" tests=\"{}\"&gt;", obs.len());</span>
+<span class="hit">   29|     10|    for o in obs {</span>
+<span class="">                           ^5</span>
+<span class="hit">   30|     10|        s += &amp;format!(</span>
+<span class="hit">   31|     10|            "&lt;testcase name=\"{}\" time=\"{}\"&gt;",</span>
+<span class="hit">   32|     10|            esc(&amp;o.id),</span>
+<span class="hit">   33|     10|            o.ms as f64 / 1000.</span>
+<span class="hit">   34|     10|        );</span>
+<span class="hit">   35|     10|        s += match o.status {</span>
+<span class="hit">   36|      7|            Status::Pass =&gt; "",</span>
+<span class="hit">   37|      1|            Status::Skip =&gt; "&lt;skipped/&gt;",</span>
+<span class="hit">   38|      1|            Status::Fail =&gt; "&lt;failure/&gt;",</span>
+<span class="hit">   39|      1|            _ =&gt; "&lt;error/&gt;",</span>
+<span class="">   40|       |        };</span>
+<span class="hit">   41|     10|        s += &amp;format!("&lt;system-out&gt;{}&lt;/system-out&gt;&lt;/testcase&gt;", esc(&amp;o.output));</span>
+<span class="">   42|       |    }</span>
+<span class="hit">   43|      5|    s + "&lt;/testsuite&gt;"</span>
+<span class="hit">   44|      5|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsePERdxdSeEm_23hanaden_utcrs_reporting5junit:</span>
+<span class="">  |   18|      5|pub fn junit(obs: &amp;[Observation]) -&gt; String {</span>
+<span class="">  |   19|       |    fn esc(s: &amp;str) -&gt; String {</span>
+<span class="">  |   20|       |        s.chars()</span>
+<span class="">  |   21|       |            .filter(|c| !c.is_control())</span>
+<span class="">  |   22|       |            .collect::&lt;String&gt;()</span>
+<span class="">  |   23|       |            .replace('&amp;', "&amp;amp;")</span>
+<span class="">  |   24|       |            .replace('&lt;', "&amp;lt;")</span>
+<span class="">  |   25|       |            .replace('&gt;', "&amp;gt;")</span>
+<span class="">  |   26|       |            .replace('"', "&amp;quot;")</span>
+<span class="">  |   27|       |    }</span>
+<span class="">  |   28|      5|    let mut s = format!("&lt;testsuite name=\"UTCRS\" tests=\"{}\"&gt;", obs.len());</span>
+<span class="">  |   29|     10|    for o in obs {</span>
+<span class="">  |                           ^5</span>
+<span class="">  |   30|     10|        s += &amp;format!(</span>
+<span class="">  |   31|     10|            "&lt;testcase name=\"{}\" time=\"{}\"&gt;",</span>
+<span class="">  |   32|     10|            esc(&amp;o.id),</span>
+<span class="">  |   33|     10|            o.ms as f64 / 1000.</span>
+<span class="">  |   34|     10|        );</span>
+<span class="">  |   35|     10|        s += match o.status {</span>
+<span class="">  |   36|      7|            Status::Pass =&gt; "",</span>
+<span class="">  |   37|      1|            Status::Skip =&gt; "&lt;skipped/&gt;",</span>
+<span class="">  |   38|      1|            Status::Fail =&gt; "&lt;failure/&gt;",</span>
+<span class="">  |   39|      1|            _ =&gt; "&lt;error/&gt;",</span>
+<span class="">  |   40|       |        };</span>
+<span class="">  |   41|     10|        s += &amp;format!("&lt;system-out&gt;{}&lt;/system-out&gt;&lt;/testcase&gt;", esc(&amp;o.output));</span>
+<span class="">  |   42|       |    }</span>
+<span class="">  |   43|      5|    s + "&lt;/testsuite&gt;"</span>
+<span class="">  |   44|      5|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCslUDH8GoBJC3_23hanaden_utcrs_reporting5junit</span>
+<span class="">  ------------------</span>
+<span class="">   45|       |use serde_json::{Value, json};</span>
+<span class="">   46|       |pub struct Publication&lt;'a&gt; {</span>
+<span class="">   47|       |    pub suite: &amp;'a Suite,</span>
+<span class="">   48|       |    pub observations: &amp;'a [Observation],</span>
+<span class="">   49|       |    pub baseline: &amp;'a [Observation],</span>
+<span class="">   50|       |    pub metrics: &amp;'a coverage::Coverage,</span>
+<span class="">   51|       |    pub context: Value,</span>
+<span class="">   52|       |}</span>
+<span class="">   53|       |impl Publication&lt;'_&gt; {</span>
+<span class="hit">   54|      3|    pub fn data(&amp;self) -&gt; anyhow::Result&lt;Value&gt; {</span>
+<span class="">   55|       |        Ok(</span>
+<span class="hit">   56|      3|            json!({"suite":self.suite,"rollup":report(self.suite,self.observations)?,"observations":self.observations,"delta":regression::compare(self.baseline,self.observations),"metrics":coverage::summary(self.metrics),"context":self.context}),</span>
+<span class="">                                                                                                 ^0</span>
+<span class="">   57|       |        )</span>
+<span class="hit">   58|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsePERdxdSeEm_23hanaden_utcrs_reportingNtB2_11Publication4data:</span>
+<span class="">  |   54|      3|    pub fn data(&amp;self) -&gt; anyhow::Result&lt;Value&gt; {</span>
+<span class="">  |   55|       |        Ok(</span>
+<span class="">  |   56|      3|            json!({"suite":self.suite,"rollup":report(self.suite,self.observations)?,"observations":self.observations,"delta":regression::compare(self.baseline,self.observations),"metrics":coverage::summary(self.metrics),"context":self.context}),</span>
+<span class="">  |                                                                                                 ^0</span>
+<span class="">  |   57|       |        )</span>
+<span class="">  |   58|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCslUDH8GoBJC3_23hanaden_utcrs_reportingNtB2_11Publication4data</span>
+<span class="">  ------------------</span>
+<span class="miss">   59|      0|    pub fn html(&amp;self) -&gt; anyhow::Result&lt;String&gt; {</span>
+<span class="miss">   60|      0|        Ok(Self::render(&amp;self.data()?))</span>
+<span class="miss">   61|      0|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCsePERdxdSeEm_23hanaden_utcrs_reportingNtB2_11Publication4html</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCslUDH8GoBJC3_23hanaden_utcrs_reportingNtB2_11Publication4html</span>
+<span class="">  ------------------</span>
+<span class="hit">   62|      3|    fn render(snapshot: &amp;Value) -&gt; String {</span>
+<span class="hit">   63|      3|        let data = snapshot.to_string().replace('&lt;', "\\u003c");</span>
+<span class="hit">   64|      3|        include_str!("../templates/index.html")</span>
+<span class="hit">   65|      3|            .replace("/*STYLE*/", include_str!("../templates/style.css"))</span>
+<span class="hit">   66|      3|            .replace("/*VIEW*/", include_str!("../templates/viewer.js"))</span>
+<span class="hit">   67|      3|            .replace("/*DATA*/", &amp;data)</span>
+<span class="hit">   68|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsePERdxdSeEm_23hanaden_utcrs_reportingNtB2_11Publication6render:</span>
+<span class="">  |   62|      3|    fn render(snapshot: &amp;Value) -&gt; String {</span>
+<span class="">  |   63|      3|        let data = snapshot.to_string().replace('&lt;', "\\u003c");</span>
+<span class="">  |   64|      3|        include_str!("../templates/index.html")</span>
+<span class="">  |   65|      3|            .replace("/*STYLE*/", include_str!("../templates/style.css"))</span>
+<span class="">  |   66|      3|            .replace("/*VIEW*/", include_str!("../templates/viewer.js"))</span>
+<span class="">  |   67|      3|            .replace("/*DATA*/", &amp;data)</span>
+<span class="">  |   68|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCslUDH8GoBJC3_23hanaden_utcrs_reportingNtB2_11Publication6render</span>
+<span class="">  ------------------</span>
+<span class="">   69|       |    /// Render one snapshot for all consumers, including the CLI quality gate.</span>
+<span class="hit">   70|      3|    pub fn write_report(&amp;self, dir: &amp;std::path::Path) -&gt; anyhow::Result&lt;Value&gt; {</span>
+<span class="">   71|       |        use std::fs;</span>
+<span class="hit">   72|      3|        let mut data = self.data()?;</span>
+<span class="">                                                ^0</span>
+<span class="hit">   73|      3|        fs::create_dir_all(dir)?;</span>
+<span class="">                                             ^0</span>
+<span class="hit">   74|      3|        fs::write(dir.join("report.json"), data.to_string())?;</span>
+<span class="">                                                                          ^0</span>
+<span class="hit">   75|      3|        fs::write(dir.join("junit.xml"), junit(self.observations))?;</span>
+<span class="">                                                                                ^0</span>
+<span class="hit">   76|      3|        fs::write(dir.join("index.html"), Self::render(&amp;data))?;</span>
+<span class="">                                                                            ^0</span>
+<span class="">   77|       |        macro_rules! assets {</span>
+<span class="">   78|       |            ($($file:literal),+) =&gt; {</span>
+<span class="">   79|       |                $(fs::write(dir.join($file), include_bytes!(concat!("../assets/", $file)))?;)+</span>
+<span class="">   80|       |            };</span>
+<span class="">   81|       |        }</span>
+<span class="hit">   82|      3|        assets!(</span>
+<span class="">   83|       |            "mermaid.min.js",</span>
+<span class="">   84|       |            "marked.min.js",</span>
+<span class="">   85|       |            "purify.min.js",</span>
+<span class="">   86|       |            "mermaid-LICENSE.txt",</span>
+<span class="">   87|       |            "marked-LICENSE.txt",</span>
+<span class="">   88|       |            "dompurify-LICENSE.txt"</span>
+<span class="">   89|       |        );</span>
+<span class="hit">   90|      3|        Ok(data["rollup"].take())</span>
+<span class="hit">   91|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCsePERdxdSeEm_23hanaden_utcrs_reportingNtB2_11Publication12write_report:</span>
+<span class="">  |   70|      3|    pub fn write_report(&amp;self, dir: &amp;std::path::Path) -&gt; anyhow::Result&lt;Value&gt; {</span>
+<span class="">  |   71|       |        use std::fs;</span>
+<span class="">  |   72|      3|        let mut data = self.data()?;</span>
+<span class="">  |                                                ^0</span>
+<span class="">  |   73|      3|        fs::create_dir_all(dir)?;</span>
+<span class="">  |                                             ^0</span>
+<span class="">  |   74|      3|        fs::write(dir.join("report.json"), data.to_string())?;</span>
+<span class="">  |                                                                          ^0</span>
+<span class="">  |   75|      3|        fs::write(dir.join("junit.xml"), junit(self.observations))?;</span>
+<span class="">  |                                                                                ^0</span>
+<span class="">  |   76|      3|        fs::write(dir.join("index.html"), Self::render(&amp;data))?;</span>
+<span class="">  |                                                                            ^0</span>
+<span class="">  |   77|       |        macro_rules! assets {</span>
+<span class="">  |   78|       |            ($($file:literal),+) =&gt; {</span>
+<span class="">  |   79|       |                $(fs::write(dir.join($file), include_bytes!(concat!("../assets/", $file)))?;)+</span>
+<span class="">  |   80|       |            };</span>
+<span class="">  |   81|       |        }</span>
+<span class="">  |   82|      3|        assets!(</span>
+<span class="">  |   83|       |            "mermaid.min.js",</span>
+<span class="">  |   84|       |            "marked.min.js",</span>
+<span class="">  |   85|       |            "purify.min.js",</span>
+<span class="">  |   86|       |            "mermaid-LICENSE.txt",</span>
+<span class="">  |   87|       |            "marked-LICENSE.txt",</span>
+<span class="">  |   88|       |            "dompurify-LICENSE.txt"</span>
+<span class="">  |   89|       |        );</span>
+<span class="">  |   90|      3|        Ok(data["rollup"].take())</span>
+<span class="">  |   91|      3|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCslUDH8GoBJC3_23hanaden_utcrs_reportingNtB2_11Publication12write_report</span>
+<span class="">  ------------------</span>
+<span class="">   92|       |}</span>
+<span class="">   93|       |impl Publisher for Publication&lt;'_&gt; {</span>
+<span class="miss">   94|      0|    fn publish(&amp;self, dir: &amp;std::path::Path) -&gt; anyhow::Result&lt;()&gt; {</span>
+<span class="miss">   95|      0|        self.write_report(dir).map(drop)</span>
+<span class="miss">   96|      0|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvXs_CsePERdxdSeEm_23hanaden_utcrs_reportingNtB4_11PublicationNtCsc9h4pGp6Cxm_27hanaden_utcrs_reporting_api9Publisher7publish</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvXs_CslUDH8GoBJC3_23hanaden_utcrs_reportingNtB4_11PublicationNtCsc9h4pGp6Cxm_27hanaden_utcrs_reporting_api9Publisher7publish</span>
+<span class="">  ------------------</span>
+<span class="">   97|       |}</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

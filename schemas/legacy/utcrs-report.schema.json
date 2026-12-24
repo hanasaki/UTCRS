@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:report:v1.0.0",
+  "title": "UTCRS Aggregated Report Schema",
+  "description": "Calculated schema representing the fully aggregated state of a single pipeline run. Produced by joining all streaming events.",
+  "type": "object",
+  "required": ["run_id", "project_name", "status", "summary"],
+  "properties": {
+    "run_id": { "type": "string", "description": "The correlation ID for the run." },
+    "project_name": { "type": "string", "description": "The name of the project." },
+    "status": { "type": "string", "enum": ["completed", "aborted", "timeout"], "description": "The final execution status." },
+    "summary": {
+      "type": "object",
+      "description": "Overall rollup of tests.",
+      "properties": {
+        "tests_passed": { "type": "integer" },
+        "tests_failed": { "type": "integer" },
+        "tests_skipped": { "type": "integer" },
+        "duration_ns": { "type": "integer" }
+      }
+    },
+    "security_summary": {
+      "type": "object",
+      "description": "Aggregation of all vulnerabilities.",
+      "properties": {
+        "critical_count": { "type": "integer" },
+        "high_count": { "type": "integer" },
+        "medium_count": { "type": "integer" },
+        "low_count": { "type": "integer" }
+      }
+    },
+    "quality_summary": {
+      "type": "object",
+      "description": "Aggregation of technical debt.",
+      "properties": {
+        "debt_minutes_added": { "type": "integer" },
+        "debt_minutes_removed": { "type": "integer" }
+      }
+    },
+    "coverage_summary": {
+      "type": "object",
+      "description": "Aggregation of code coverage across all files.",
+      "properties": {
+        "overall_lines_percentage": { "type": "number" },
+        "overall_branches_percentage": { "type": "number" }
+      }
+    }
+  }
+}

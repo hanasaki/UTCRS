@@ -1,0 +1,13 @@
+# Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only
+services:
+  utcrs:
+    build: .
+    stdin_open: true
+    tty: false
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m

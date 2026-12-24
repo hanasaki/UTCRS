@@ -1,0 +1,14 @@
+# Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name="hanaden-utcrs-relay-api"
+version.workspace=true
+edition="2024"
+authors.workspace=true
+license.workspace=true
+repository.workspace=true
+publish.workspace=true
+[lib]
+doctest=false
+[dependencies]
+anyhow.workspace=true
+model.workspace=true

@@ -1,0 +1,1 @@
+{"id":"qualification","suites":[{"id":"isolation","tests":[{"id":"private","argv":["/bin/sh","-c","test ! -e /home && test ! -e /etc/passwd && test -z \"$HOME\" && ! grep -q eth /proc/net/dev && touch /tmp/probe"]}]},{"id":"contract","tests":[{"id":"expected","argv":["/bin/sh","-c","echo mismatch; exit 3"],"exit":3,"contains":"mismatch"}]}]}

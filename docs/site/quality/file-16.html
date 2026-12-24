@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xtask/src/main.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>xtask/src/main.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use anyhow::{Result, ensure};</span>
+<span class="">    3|       |use serde_json::{Value, json};</span>
+<span class="hit">    4|      1|fn main() -&gt; Result&lt;()&gt; {</span>
+<span class="hit">    5|      1|    let p = std::process::Command::new("cargo")</span>
+<span class="hit">    6|      1|        .args(["metadata", "--format-version=1", "--no-deps", "--frozen"])</span>
+<span class="hit">    7|      1|        .output()?;</span>
+<span class="">                               ^0</span>
+<span class="hit">    8|      1|    ensure!(p.status.success(), "metadata");</span>
+<span class="hit">    9|      1|    let data: Value = serde_json::from_slice(&amp;p.stdout)?;</span>
+<span class="">                                                                     ^0</span>
+<span class="hit">   10|      1|    let mut list = vec![];</span>
+<span class="hit">   11|     29|    for x in data["packages"].as_array().unwrap() {</span>
+<span class="">                           ^1               ^1         ^1</span>
+<span class="hit">   12|     29|        let name = x["name"].as_str().unwrap();</span>
+<span class="hit">   13|     29|        let deps: Vec&lt;_&gt; = x["dependencies"]</span>
+<span class="hit">   14|     29|            .as_array()</span>
+<span class="hit">   15|     29|            .unwrap()</span>
+<span class="hit">   16|     29|            .iter()</span>
+<span class="hit">   17|    122|            .map(|d| d["name"].as_str().unwrap())</span>
+<span class="">                           ^29</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsc9CdXNyYBgU_5xtask4main0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsp2H3NSEhMU_5xtask4main0B3_:</span>
+<span class="">  |   17|    122|            .map(|d| d["name"].as_str().unwrap())</span>
+<span class="">  ------------------</span>
+<span class="hit">   18|     29|            .collect();</span>
+<span class="hit">   19|     29|        ensure!(</span>
+<span class="hit">   20|     29|            name.starts_with("hanaden-utcrs")</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (20:13): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (20:13): [True: 29, False: 0]</span>
+<span class="">  ------------------</span>
+<span class="hit">   21|     29|                &amp;&amp; x["version"] == env!("CARGO_PKG_VERSION")</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:20): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:20): [True: 29, False: 0]</span>
+<span class="">  ------------------</span>
+<span class="hit">   22|    122|                &amp;&amp; !deps.iter().any(|n| n.contains("praxis")),</span>
+<span class="">                                  ^29         ^29</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsc9CdXNyYBgU_5xtask4mains0_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsp2H3NSEhMU_5xtask4mains0_0B3_:</span>
+<span class="">  |   22|    122|                &amp;&amp; !deps.iter().any(|n| n.contains("praxis")),</span>
+<span class="">  ------------------</span>
+<span class="">   23|       |            "boundary"</span>
+<span class="">   24|       |        );</span>
+<span class="hit">   25|     29|        let kind = if name.ends_with("-api") {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (25:23): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (25:23): [True: 13, False: 16]</span>
+<span class="">  ------------------</span>
+<span class="hit">   26|     13|            "Contract"</span>
+<span class="hit">   27|     16|        } else if name == "hanaden-utcrs" {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (27:19): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (27:19): [True: 1, False: 15]</span>
+<span class="">  ------------------</span>
+<span class="hit">   28|      1|            "SDK"</span>
+<span class="hit">   29|     15|        } else if name.ends_with("-cli") {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (29:19): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (29:19): [True: 1, False: 14]</span>
+<span class="">  ------------------</span>
+<span class="hit">   30|      1|            "Binary"</span>
+<span class="hit">   31|     14|        } else if name.ends_with("-xtask") {</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (31:19): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (31:19): [True: 1, False: 13]</span>
+<span class="">  ------------------</span>
+<span class="hit">   32|      1|            "Engineering"</span>
+<span class="">   33|       |        } else {</span>
+<span class="hit">   34|     13|            "Provider"</span>
+<span class="">   35|       |        };</span>
+<span class="hit">   36|     29|        list.push(json!({"name":name,"kind":kind,"dependencies":deps,"version":x["version"]}));</span>
+<span class="">   37|       |    }</span>
+<span class="hit">   38|    276|    list.sort_by_key(|v| v["name"].to_string());</span>
+<span class="">                  ^1   ^1</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsc9CdXNyYBgU_5xtask4mains_0B3_</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsp2H3NSEhMU_5xtask4mains_0B3_:</span>
+<span class="">  |   38|    276|    list.sort_by_key(|v| v["name"].to_string());</span>
+<span class="">  ------------------</span>
+<span class="hit">   39|      1|    println!("{}", json!(list));</span>
+<span class="hit">   40|      1|    Ok(())</span>
+<span class="hit">   41|      1|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsc9CdXNyYBgU_5xtask4main</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsp2H3NSEhMU_5xtask4main:</span>
+<span class="">  |    4|      1|fn main() -&gt; Result&lt;()&gt; {</span>
+<span class="">  |    5|      1|    let p = std::process::Command::new("cargo")</span>
+<span class="">  |    6|      1|        .args(["metadata", "--format-version=1", "--no-deps", "--frozen"])</span>
+<span class="">  |    7|      1|        .output()?;</span>
+<span class="">  |                               ^0</span>
+<span class="">  |    8|      1|    ensure!(p.status.success(), "metadata");</span>
+<span class="">  |    9|      1|    let data: Value = serde_json::from_slice(&amp;p.stdout)?;</span>
+<span class="">  |                                                                     ^0</span>
+<span class="">  |   10|      1|    let mut list = vec![];</span>
+<span class="">  |   11|     29|    for x in data["packages"].as_array().unwrap() {</span>
+<span class="">  |                           ^1               ^1         ^1</span>
+<span class="">  |   12|     29|        let name = x["name"].as_str().unwrap();</span>
+<span class="">  |   13|     29|        let deps: Vec&lt;_&gt; = x["dependencies"]</span>
+<span class="">  |   14|     29|            .as_array()</span>
+<span class="">  |   15|     29|            .unwrap()</span>
+<span class="">  |   16|     29|            .iter()</span>
+<span class="">  |   17|     29|            .map(|d| d["name"].as_str().unwrap())</span>
+<span class="">  |   18|     29|            .collect();</span>
+<span class="">  |   19|     29|        ensure!(</span>
+<span class="">  |   20|     29|            name.starts_with("hanaden-utcrs")</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (20:13): [True: 29, False: 0]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   21|     29|                &amp;&amp; x["version"] == env!("CARGO_PKG_VERSION")</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (21:20): [True: 29, False: 0]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   22|     29|                &amp;&amp; !deps.iter().any(|n| n.contains("praxis")),</span>
+<span class="">  |   23|       |            "boundary"</span>
+<span class="">  |   24|       |        );</span>
+<span class="">  |   25|     29|        let kind = if name.ends_with("-api") {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (25:23): [True: 13, False: 16]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   26|     13|            "Contract"</span>
+<span class="">  |   27|     16|        } else if name == "hanaden-utcrs" {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (27:19): [True: 1, False: 15]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   28|      1|            "SDK"</span>
+<span class="">  |   29|     15|        } else if name.ends_with("-cli") {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (29:19): [True: 1, False: 14]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   30|      1|            "Binary"</span>
+<span class="">  |   31|     14|        } else if name.ends_with("-xtask") {</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (31:19): [True: 1, False: 13]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   32|      1|            "Engineering"</span>
+<span class="">  |   33|       |        } else {</span>
+<span class="">  |   34|     13|            "Provider"</span>
+<span class="">  |   35|       |        };</span>
+<span class="">  |   36|     29|        list.push(json!({"name":name,"kind":kind,"dependencies":deps,"version":x["version"]}));</span>
+<span class="">  |   37|       |    }</span>
+<span class="">  |   38|      1|    list.sort_by_key(|v| v["name"].to_string());</span>
+<span class="">  |   39|      1|    println!("{}", json!(list));</span>
+<span class="">  |   40|      1|    Ok(())</span>
+<span class="">  |   41|      1|}</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:execution:v1.0.0",
+  "title": "UTCRS Execution Schema",
+  "description": "Schema for test execution lifecycles (Run and Test level).",
+  "type": "object",
+  "$defs": {
+    "RunStartPayload": {
+      "type": "object",
+      "required": ["project_name", "environment"],
+      "properties": {
+        "project_name": {
+          "type": "string",
+          "description": "The name of the project or repository being tested."
+        },
+        "run_name": {
+          "type": "string",
+          "description": "A human-readable name for this execution run (e.g., 'Nightly Build')."
+        },
+        "git_ref": {
+          "type": "string",
+          "description": "The git commit SHA or branch name."
+        },
+        "trigger_context": {
+          "type": "string",
+          "description": "What triggered this run (e.g., 'cron', 'pr-merge', 'manual')."
+        },
+        "environment": {
+          "type": "object",
+          "description": "Hardware and system context of the node executing the tests.",
+          "properties": {
+            "os_name": {
+              "type": "string",
+              "description": "e.g., Linux, Darwin, Windows"
+            },
+            "os_version": {
+              "type": "string",
+              "description": "Kernel or OS release version"
+            },
+            "architecture": {
+              "type": "string",
+              "description": "e.g., x86_64, aarch64"
+            },
+            "cpu_cores": {
+              "type": "integer",
+              "description": "Total logical CPU cores available."
+            },
+            "memory_total_bytes": {
+              "type": "integer",
+              "description": "Total physical RAM available in bytes."
+            },
+            "swap_total_bytes": {
+              "type": "integer",
+              "description": "Total swap space available in bytes."
+            },
+            "disk_total_bytes": {
+              "type": "integer",
+              "description": "Total disk space on the primary partition in bytes."
+            },
+            "is_ci": {
+              "type": "boolean",
+              "description": "True if running in a CI/CD pipeline, false if local."
+            },
+            "is_containerized": {
+              "type": "boolean",
+              "description": "True if running inside Docker, Podman, or bwrap."
+            },
+            "ci_provider": {
+              "type": "string",
+              "description": "e.g., GitHub Actions, GitLab CI, Jenkins"
+            },
+            "runtime_versions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Map of installed runtimes (e.g., {'node': 'v18', 'python': '3.10', 'bash': '5.2'})"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RunEndPayload": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "total_duration_ns": {
+          "type": "integer",
+          "description": "Total wall-clock time the entire run took in nanoseconds."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "aborted",
+            "timeout"
+          ],
+          "description": "Final lifecycle status of the entire run."
+        }
+      },
+      "additionalProperties": false
+    },
+    "TestStartPayload": {
+      "type": "object",
+      "required": [
+        "test_category",
+        "file_name",
+        "test_name"
+      ],
+      "properties": {
+        "test_category": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "performance",
+            "mutation",
+            "fuzz"
+          ],
+          "description": "Classification of the test."
+        },
+        "suite_name": {
+          "type": "string",
+          "description": "The logical suite or grouping this test belongs to."
+        },
+        "file_name": {
+          "type": "string",
+          "description": "The file where this test is defined."
+        },
+        "test_name": {
+          "type": "string",
+          "description": "The specific name of the test case."
+        },
+        "spec_id": {
+          "type": "string",
+          "description": "Optional tracker ID (e.g., JIRA ticket or requirement ID)."
+        },
+        "sandbox_id": {
+          "type": "string",
+          "description": "Identifier for isolated environments (like bwrap IDs)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "TestEndPayload": {
+      "type": "object",
+      "required": [
+        "test_category",
+        "file_name",
+        "test_name",
+        "outcome"
+      ],
+      "properties": {
+        "test_category": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "performance",
+            "mutation",
+            "fuzz"
+          ],
+          "description": "Classification of the test."
+        },
+        "suite_name": {
+          "type": "string",
+          "description": "The logical suite or grouping this test belongs to."
+        },
+        "file_name": {
+          "type": "string",
+          "description": "The file where this test is defined."
+        },
+        "test_name": {
+          "type": "string",
+          "description": "The specific name of the test case."
+        },
+        "spec_id": {
+          "type": "string",
+          "description": "Optional tracker ID (e.g., JIRA ticket or requirement ID)."
+        },
+        "sandbox_id": {
+          "type": "string",
+          "description": "Identifier for isolated environments (like bwrap IDs)."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skip",
+            "aborted",
+            "timeout"
+          ],
+          "description": "The final execution outcome of the test."
+        },
+        "outcome_text": {
+          "type": "string",
+          "description": "Human-readable summary of the outcome."
+        },
+        "performance": {
+          "type": "object",
+          "description": "Resource consumption metrics for the test.",
+          "properties": {
+            "duration_ns": {
+              "type": "integer",
+              "description": "Total execution time in nanoseconds."
+            },
+            "memory_before_bytes": {
+              "type": "integer",
+              "description": "Resident Set Size memory before test start."
+            },
+            "memory_after_bytes": {
+              "type": "integer",
+              "description": "Resident Set Size memory after test end."
+            }
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "description": "Debugging output produced during test execution.",
+          "properties": {
+            "stdin": {
+              "type": "string",
+              "description": "Standard input provided to the test."
+            },
+            "stdout": {
+              "type": "string",
+              "description": "Standard output collected during execution."
+            },
+            "stderr": {
+              "type": "string",
+              "description": "Standard error collected during execution."
+            },
+            "stack_trace": {
+              "type": "string",
+              "description": "Exception stack trace if the test failed or crashed."
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>listener/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>listener/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |pub use listener_api::*;</span>
+<span class="">    3|       |use opentelemetry::trace::TraceContextExt;</span>
+<span class="hit">    4|     18|pub fn event(</span>
+<span class="hit">    5|     18|    run: &amp;str,</span>
+<span class="hit">    6|     18|    kind: &amp;str,</span>
+<span class="hit">    7|     18|    test: Option&lt;&amp;str&gt;,</span>
+<span class="hit">    8|     18|    payload: serde_json::Value,</span>
+<span class="hit">    9|     18|) -&gt; model::Event {</span>
+<span class="hit">   10|     18|    let ctx = opentelemetry::Context::current();</span>
+<span class="hit">   11|     18|    tracing::info!(run,kind,test,trace_id=%ctx.span().span_context().trace_id());</span>
+<span class="">                                                         ^6                        ^6</span>
+<span class="hit">   12|     18|    model::Event {</span>
+<span class="hit">   13|     18|        event_type: kind.into(),</span>
+<span class="hit">   14|     18|        schema_version: "urn:utcrs:schema:envelope:v1.1.0".into(),</span>
+<span class="hit">   15|     18|        timestamp_zulu: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, true),</span>
+<span class="hit">   16|     18|        run_id: run.into(),</span>
+<span class="hit">   17|     18|        test_id: test.map(String::from),</span>
+<span class="hit">   18|     18|        payload,</span>
+<span class="hit">   19|     18|    }</span>
+<span class="hit">   20|     18|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsflbimniUH3V_22hanaden_utcrs_listener5event</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsejkV2NYregy_22hanaden_utcrs_listener5event:</span>
+<span class="">  |    4|     18|pub fn event(</span>
+<span class="">  |    5|     18|    run: &amp;str,</span>
+<span class="">  |    6|     18|    kind: &amp;str,</span>
+<span class="">  |    7|     18|    test: Option&lt;&amp;str&gt;,</span>
+<span class="">  |    8|     18|    payload: serde_json::Value,</span>
+<span class="">  |    9|     18|) -&gt; model::Event {</span>
+<span class="">  |   10|     18|    let ctx = opentelemetry::Context::current();</span>
+<span class="">  |   11|     18|    tracing::info!(run,kind,test,trace_id=%ctx.span().span_context().trace_id());</span>
+<span class="">  |                                                         ^6                        ^6</span>
+<span class="">  |   12|     18|    model::Event {</span>
+<span class="">  |   13|     18|        event_type: kind.into(),</span>
+<span class="">  |   14|     18|        schema_version: "urn:utcrs:schema:envelope:v1.1.0".into(),</span>
+<span class="">  |   15|     18|        timestamp_zulu: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, true),</span>
+<span class="">  |   16|     18|        run_id: run.into(),</span>
+<span class="">  |   17|     18|        test_id: test.map(String::from),</span>
+<span class="">  |   18|     18|        payload,</span>
+<span class="">  |   19|     18|    }</span>
+<span class="">  |   20|     18|}</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

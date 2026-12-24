@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:quality:v1.0.0",
+  "title": "UTCRS Code Quality Schema",
+  "description": "Schema for subjective code quality assessments, both positive (reduced debt) and negative (code smells).",
+  "type": "object",
+  "required": ["tool_name", "file_path", "polarity", "message"],
+  "properties": {
+    "tool_name": { "type": "string", "description": "The name of the tool reporting the quality, e.g. SonarQube, Ruff, ESLint." },
+    "file_path": { "type": "string", "description": "The path to the file containing the quality finding." },
+    "line_number": { "type": "integer", "description": "The specific line number where the finding occurs." },
+    "polarity": { "type": "string", "enum": ["positive", "neutral", "negative"], "description": "Whether this finding is a good thing (debt reduced) or a bad thing (debt added)." },
+    "severity_or_impact": { "type": "string", "enum": ["info", "minor", "major", "critical"], "description": "The severity of the code smell." },
+    "rule_id": { "type": "string", "description": "The specific linter or quality rule that was triggered." },
+    "message": { "type": "string", "description": "Human-readable description of the quality finding." },
+    "technical_debt_minutes": { "type": "integer", "description": "Estimated time to fix this smell, or time saved if positive." }
+  },
+  "additionalProperties": false
+}

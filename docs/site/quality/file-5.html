@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>evidence/impl/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>evidence/impl/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |use anyhow::{Result, ensure};</span>
+<span class="">    3|       |pub use evidence_api::*;</span>
+<span class="">    4|       |use model::*;</span>
+<span class="">    5|       |use sha2::{Digest, Sha256};</span>
+<span class="hit">    6|     12|pub fn digest(b: &amp;[u8]) -&gt; String {</span>
+<span class="hit">    7|     12|    format!("{:x}", Sha256::digest(b))</span>
+<span class="hit">    8|     12|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsaNXOwpelsKV_22hanaden_utcrs_evidence6digest:</span>
+<span class="">  |    6|     12|pub fn digest(b: &amp;[u8]) -&gt; String {</span>
+<span class="">  |    7|     12|    format!("{:x}", Sha256::digest(b))</span>
+<span class="">  |    8|     12|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsfDaYxAyOYQG_22hanaden_utcrs_evidence6digest</span>
+<span class="">  ------------------</span>
+<span class="hit">    9|     25|pub fn parse(raw: &amp;str) -&gt; Result&lt;Vec&lt;Event&gt;&gt; {</span>
+<span class="hit">   10|     25|    raw.lines()</span>
+<span class="hit">   11|    146|        .map(|l| {</span>
+<span class="">                       ^25</span>
+<span class="hit">   12|    146|            let e = serde_json::from_str(l)?;</span>
+<span class="">                                                         ^0</span>
+<span class="hit">   13|    146|            schema::validate(&amp;e)?;</span>
+<span class="">                                              ^0</span>
+<span class="hit">   14|    146|            Ok(e)</span>
+<span class="hit">   15|    146|        })</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsaNXOwpelsKV_22hanaden_utcrs_evidence5parse0B3_:</span>
+<span class="">  |   11|    146|        .map(|l| {</span>
+<span class="">  |   12|    146|            let e = serde_json::from_str(l)?;</span>
+<span class="">  |                                                         ^0</span>
+<span class="">  |   13|    146|            schema::validate(&amp;e)?;</span>
+<span class="">  |                                              ^0</span>
+<span class="">  |   14|    146|            Ok(e)</span>
+<span class="">  |   15|    146|        })</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsfDaYxAyOYQG_22hanaden_utcrs_evidence5parse0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   16|     25|        .collect()</span>
+<span class="hit">   17|     25|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsaNXOwpelsKV_22hanaden_utcrs_evidence5parse:</span>
+<span class="">  |    9|     25|pub fn parse(raw: &amp;str) -&gt; Result&lt;Vec&lt;Event&gt;&gt; {</span>
+<span class="">  |   10|     25|    raw.lines()</span>
+<span class="">  |   11|     25|        .map(|l| {</span>
+<span class="">  |   12|       |            let e = serde_json::from_str(l)?;</span>
+<span class="">  |   13|       |            schema::validate(&amp;e)?;</span>
+<span class="">  |   14|       |            Ok(e)</span>
+<span class="">  |   15|       |        })</span>
+<span class="">  |   16|     25|        .collect()</span>
+<span class="">  |   17|     25|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsfDaYxAyOYQG_22hanaden_utcrs_evidence5parse</span>
+<span class="">  ------------------</span>
+<span class="hit">   18|     18|pub fn replay(raw: &amp;str) -&gt; Result&lt;Replay&gt; {</span>
+<span class="hit">   19|     18|    let v = parse(raw)?;</span>
+<span class="">                                    ^0</span>
+<span class="hit">   20|     18|    ensure!(</span>
+<span class="hit">   21|     18|        v.len() &gt;= 2 &amp;&amp; v[0].event_type == "RUN_START" &amp;&amp; v.last().unwrap().event_type == "RUN_END",</span>
+<span class="">                                      ^17                               ^16</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:9): [True: 17, False: 1]</span>
+<span class="">  |  Branch (21:25): [True: 16, False: 1]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (21:9): [Folded - Ignored]</span>
+<span class="">  |  Branch (21:25): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">   22|       |        "incomplete stream"</span>
+<span class="">   23|       |    );</span>
+<span class="hit">   24|     15|    let mut active = std::collections::BTreeSet::new();</span>
+<span class="hit">   25|     15|    let mut out = vec![];</span>
+<span class="hit">   26|     15|    let mut state = "Idle";</span>
+<span class="hit">   27|     89|    for e in &amp;v {</span>
+<span class="">                           ^15</span>
+<span class="hit">   28|     89|        state = schema::transition(state, &amp;e.event_type)</span>
+<span class="hit">   29|     89|            .ok_or_else(|| anyhow::anyhow!("illegal transition"))?;</span>
+<span class="">                                         ^1                                    ^1</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNCNvCsaNXOwpelsKV_22hanaden_utcrs_evidence6replay0B3_:</span>
+<span class="">  |   29|      1|            .ok_or_else(|| anyhow::anyhow!("illegal transition"))?;</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNCNvCsfDaYxAyOYQG_22hanaden_utcrs_evidence6replay0B3_</span>
+<span class="">  ------------------</span>
+<span class="hit">   30|     88|        ensure!(e.run_id == v[0].run_id, "mixed run")</span>
+<span class="">   31|       |    }</span>
+<span class="hit">   32|     14|    ensure!(state == "Closed", "unfinished");</span>
+<span class="hit">   33|     49|    for e in &amp;v[1..v.len() - 1] {</span>
+<span class="">                           ^14^14</span>
+<span class="hit">   34|     49|        let id = e.test_id.as_deref().unwrap_or_default();</span>
+<span class="hit">   35|     49|        match e.event_type.as_str() {</span>
+<span class="hit">   36|     49|            "TEST_START" =&gt; ensure!(active.insert(id), "duplicate start"),</span>
+<span class="">                                          ^24     ^24    ^24    ^24</span>
+<span class="hit">   37|     25|            "TEST_END" =&gt; {</span>
+<span class="hit">   38|     23|                ensure!(active.remove(id), "orphan");</span>
+<span class="hit">   39|     22|                let o: Observation = serde_json::from_value(e.payload.clone())?;</span>
+<span class="">                                                                                            ^0</span>
+<span class="hit">   40|     22|                ensure!(o.id == id, "wrong id");</span>
+<span class="hit">   41|     22|                out.push(o)</span>
+<span class="">   42|       |            }</span>
+<span class="hit">   43|      2|            "LOG_EVENT" | "HEARTBEAT" =&gt; ensure!(active.contains(id), "orphan log"),</span>
+<span class="">                                        ^1             ^1      ^1     ^1       ^1</span>
+<span class="hit">   44|      1|            "RUN_START" | "RUN_END" =&gt; anyhow::bail!("nested run"),</span>
+<span class="">                                                     ^0</span>
+<span class="hit">   45|      1|            _ =&gt; (),</span>
+<span class="">   46|       |        }</span>
+<span class="">   47|       |    }</span>
+<span class="hit">   48|     11|    ensure!(</span>
+<span class="hit">   49|     11|        active.is_empty() &amp;&amp; v.last().unwrap().payload["count"] == out.len(),</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (49:9): [True: 11, False: 0]</span>
+<span class="">  ------------------</span>
+<span class="">  |  Branch (49:9): [Folded - Ignored]</span>
+<span class="">  ------------------</span>
+<span class="">   50|       |        "incomplete"</span>
+<span class="">   51|       |    );</span>
+<span class="hit">   52|     11|    Ok((serde_json::from_value(v[0].payload["suite"].clone())?, out))</span>
+<span class="">                                                                           ^0</span>
+<span class="hit">   53|     18|}</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvCsaNXOwpelsKV_22hanaden_utcrs_evidence6replay:</span>
+<span class="">  |   18|     18|pub fn replay(raw: &amp;str) -&gt; Result&lt;Replay&gt; {</span>
+<span class="">  |   19|     18|    let v = parse(raw)?;</span>
+<span class="">  |                                    ^0</span>
+<span class="">  |   20|     18|    ensure!(</span>
+<span class="">  |   21|     18|        v.len() &gt;= 2 &amp;&amp; v[0].event_type == "RUN_START" &amp;&amp; v.last().unwrap().event_type == "RUN_END",</span>
+<span class="">  |                                      ^17                               ^16</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (21:9): [True: 17, False: 1]</span>
+<span class="">  |  |  Branch (21:25): [True: 16, False: 1]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   22|       |        "incomplete stream"</span>
+<span class="">  |   23|       |    );</span>
+<span class="">  |   24|     15|    let mut active = std::collections::BTreeSet::new();</span>
+<span class="">  |   25|     15|    let mut out = vec![];</span>
+<span class="">  |   26|     15|    let mut state = "Idle";</span>
+<span class="">  |   27|     89|    for e in &amp;v {</span>
+<span class="">  |                           ^15</span>
+<span class="">  |   28|     89|        state = schema::transition(state, &amp;e.event_type)</span>
+<span class="">  |   29|     89|            .ok_or_else(|| anyhow::anyhow!("illegal transition"))?;</span>
+<span class="">  |                                                                               ^1</span>
+<span class="">  |   30|     88|        ensure!(e.run_id == v[0].run_id, "mixed run")</span>
+<span class="">  |   31|       |    }</span>
+<span class="">  |   32|     14|    ensure!(state == "Closed", "unfinished");</span>
+<span class="">  |   33|     49|    for e in &amp;v[1..v.len() - 1] {</span>
+<span class="">  |                           ^14^14</span>
+<span class="">  |   34|     49|        let id = e.test_id.as_deref().unwrap_or_default();</span>
+<span class="">  |   35|     49|        match e.event_type.as_str() {</span>
+<span class="">  |   36|     49|            "TEST_START" =&gt; ensure!(active.insert(id), "duplicate start"),</span>
+<span class="">  |                                          ^24     ^24    ^24    ^24</span>
+<span class="">  |   37|     25|            "TEST_END" =&gt; {</span>
+<span class="">  |   38|     23|                ensure!(active.remove(id), "orphan");</span>
+<span class="">  |   39|     22|                let o: Observation = serde_json::from_value(e.payload.clone())?;</span>
+<span class="">  |                                                                                            ^0</span>
+<span class="">  |   40|     22|                ensure!(o.id == id, "wrong id");</span>
+<span class="">  |   41|     22|                out.push(o)</span>
+<span class="">  |   42|       |            }</span>
+<span class="">  |   43|      2|            "LOG_EVENT" | "HEARTBEAT" =&gt; ensure!(active.contains(id), "orphan log"),</span>
+<span class="">  |                                        ^1             ^1      ^1     ^1       ^1</span>
+<span class="">  |   44|      1|            "RUN_START" | "RUN_END" =&gt; anyhow::bail!("nested run"),</span>
+<span class="">  |                                                     ^0</span>
+<span class="">  |   45|      1|            _ =&gt; (),</span>
+<span class="">  |   46|       |        }</span>
+<span class="">  |   47|       |    }</span>
+<span class="">  |   48|     11|    ensure!(</span>
+<span class="">  |   49|     11|        active.is_empty() &amp;&amp; v.last().unwrap().payload["count"] == out.len(),</span>
+<span class="">  |  ------------------</span>
+<span class="">  |  |  Branch (49:9): [True: 11, False: 0]</span>
+<span class="">  |  ------------------</span>
+<span class="">  |   50|       |        "incomplete"</span>
+<span class="">  |   51|       |    );</span>
+<span class="">  |   52|     11|    Ok((serde_json::from_value(v[0].payload["suite"].clone())?, out))</span>
+<span class="">  |                                                                           ^0</span>
+<span class="">  |   53|     18|}</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvCsfDaYxAyOYQG_22hanaden_utcrs_evidence6replay</span>
+<span class="">  ------------------</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>

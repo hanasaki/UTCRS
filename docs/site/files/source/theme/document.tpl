@@ -1,0 +1,14 @@
+<div class="page-layout">
+<main class="page-layout__main">
+<div class="kicker">{{section}}</div>
+{{body}}
+<nav class="step">{{step}}</nav>
+</main>
+<aside class="page-sidebar">
+<details open><summary>{{pages}}</summary>
+<div class="page-sidebar__heading">{{section}}</div>
+<ul class="page-sidebar__links page-sidebar__nav">{{links}}</ul>
+</details>
+</aside></div>
+<!-- Copyright © 2026 Frederick Bloom · Hanaden | SPDX-License-Identifier: AGPL-3.0-only -->
+

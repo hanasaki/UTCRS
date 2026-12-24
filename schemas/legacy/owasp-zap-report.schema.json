@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:owasp:zap:report:v1",
+  "title": "OWASP ZAP Traditional JSON Report Schema",
+  "description": "Schema for parsing raw OWASP ZAP JSON reports before transforming them into UTCRS format.",
+  "type": "object",
+  "properties": {
+    "Report": {
+      "type": "object",
+      "properties": {
+        "ReportVersion": { "type": "string" },
+        "Desc": { "type": "string" },
+        "ScanVersion": { "type": "string" },
+        "ScanDate": { "type": "string" },
+        "By": { "type": "string" },
+        "For": { "type": "string" },
+        "Title": { "type": "string" },
+        "ReportDate": { "type": "string" },
+        "Sites": {
+          "type": "object",
+          "properties": {
+            "Port": { "type": ["integer", "string"] },
+            "Host": { "type": "string" },
+            "Alerts": {
+              "type": "object",
+              "properties": {
+                "AlertItem": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "RiskDesc": { "type": "string" },
+                      "Desc": { "type": "string" },
+                      "Item": {
+                        "type": ["object", "array"],
+                        "items": { "$ref": "#/$defs/AlertInstance" },
+                        "description": "Can be a single object or an array of objects depending on how many instances were found."
+                      },
+                      "RiskCode": { "type": ["integer", "string"] },
+                      "CWEID": { "type": ["integer", "string"] },
+                      "WASCID": { "type": ["integer", "string"] },
+                      "Reference": { "type": "string" },
+                      "ItemCount": { "type": ["integer", "string"] },
+                      "Alert": { "type": "string" },
+                      "PluginID": { "type": ["integer", "string"] },
+                      "Solution": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AlertInstance": {
+      "type": "object",
+      "properties": {
+        "ResponseHeader": { "type": "string" },
+        "Confidence": { "type": "string" },
+        "Param": { "type": "string" },
+        "Evidence": { "type": "string" },
+        "RequestHeader": { "type": "string" },
+        "Attack": { "type": "string" },
+        "URI": { "type": "string" },
+        "OtherInfo": { "type": "string" },
+        "RequestBody": { "type": "string" },
+        "ResponseBody": { "type": "string" }
+      }
+    }
+  }
+}

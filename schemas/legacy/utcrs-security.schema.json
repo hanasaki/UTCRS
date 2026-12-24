@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:security:v1.0.0",
+  "title": "UTCRS Security Findings Schema",
+  "description": "Schema for raw security events from SAST, DAST, SCA, and CSPM scanners like OWASP ZAP, Bandit, and Trivy.",
+  "type": "object",
+  "required": ["scanner_type", "scanner_name", "vulnerability_name", "risk_level"],
+  "properties": {
+    "scanner_type": { "type": "string", "enum": ["sast", "dast", "sca", "cspm"], "description": "The category of the security scanner." },
+    "scanner_name": { "type": "string", "description": "The specific name of the tool (e.g., 'OWASP ZAP', 'Trivy')." },
+    "vulnerability_name": { "type": "string", "description": "A short, human-readable title for the finding." },
+    "risk_level": { "type": "string", "enum": ["informational", "low", "medium", "high", "critical"], "description": "The potential impact/severity of the finding." },
+    "confidence": { "type": "string", "enum": ["low", "medium", "high", "confirmed"], "description": "The scanner's certainty that this is a true positive." },
+    "description": { "type": "string", "description": "Detailed explanation of the vulnerability." },
+    "solution": { "type": "string", "description": "Recommended remediation steps." },
+    "cwe_id": { "type": "string", "description": "Common Weakness Enumeration ID (e.g., '79' for XSS)." },
+    "cve_id": { "type": "string", "description": "Common Vulnerabilities and Exposures ID (e.g., 'CVE-2021-44228')." },
+    "reference_urls": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file_path": { "type": "string", "description": "Used by SAST/SCA" },
+          "line_number": { "type": "integer" },
+          "vulnerable_package": { "type": "string", "description": "Used by SCA (e.g. npm/lodash)" },
+          "uri": { "type": "string", "description": "Used by DAST (OWASP ZAP)" },
+          "http_method": { "type": "string", "description": "Used by DAST" },
+          "injected_param": { "type": "string" },
+          "attack_payload": { "type": "string" },
+          "evidence": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

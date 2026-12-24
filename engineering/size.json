@@ -1,0 +1,110 @@
+[
+  [
+    "Domain libraries",
+    921,
+    913,
+    "Reporting assets and snapshot reuse \u22128, other pairs unchanged"
+  ],
+  [
+    "SDK",
+    13,
+    13,
+    "Existing facade"
+  ],
+  [
+    "CLI \u00b7 matched responsibilities",
+    267,
+    251,
+    "Shared input decoding and coverage folding"
+  ],
+  [
+    "Matched Rust subtotal",
+    1201,
+    1177,
+    "\u22122.0% \u2022 scope allocation excludes headers and new controls"
+  ],
+  [
+    "Matched application with viewer",
+    1246,
+    1222,
+    "Viewer functionality unchanged"
+  ],
+  [
+    "Control and service additions",
+    0,
+    250,
+    "201 service body + 49 integration and hardening lines"
+  ],
+  [
+    "Runtime copyright headers",
+    0,
+    29,
+    "29 Rust sources including service"
+  ],
+  [
+    "All production Rust",
+    1201,
+    1456,
+    "Includes all added service code and notices"
+  ],
+  [
+    "Runtime viewer",
+    45,
+    48,
+    "Three notices"
+  ],
+  [
+    "Gross application",
+    1246,
+    1504,
+    "Includes expansion"
+  ],
+  [
+    "Maintained test source",
+    442,
+    717,
+    "New service and publication checks, stronger diagnostics. Browser QA replaces the former 30-line Python check. Includes independent installation tests."
+  ],
+  [
+    "Build and verification",
+    178,
+    410,
+    "Includes site generation, install checks, measurement and formatted schema build script"
+  ],
+  [
+    "Maintained executable subtotal",
+    1866,
+    2631,
+    "Excludes separate portal frontend and generated tests"
+  ],
+  [
+    "Configuration / deployment",
+    436,
+    566,
+    "Includes shared copyright and registry policy metadata"
+  ],
+  [
+    "Guides and README",
+    334,
+    578,
+    "Includes inherited design references, service and distribution instructions"
+  ],
+  [
+    "Showcase articles",
+    0,
+    586,
+    "New authoring scope, separate from guides"
+  ],
+  [
+    "Showcase UI + template build",
+    0,
+    1803,
+    "Template and dashboard, excluding third-party files"
+  ],
+  [
+    "Generated Rust tests",
+    49216,
+    49218,
+    "Two notices, no additional generated cases"
+  ]
+]

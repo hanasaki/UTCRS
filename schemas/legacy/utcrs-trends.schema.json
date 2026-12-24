@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utcrs:schema:trends:v1.0.0",
+  "title": "UTCRS Trends Schema",
+  "description": "Calculated schema representing time-series data across multiple historical runs. Designed for dashboard charting.",
+  "type": "object",
+  "required": ["project_name", "data_points"],
+  "properties": {
+    "project_name": { "type": "string" },
+    "data_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": { "type": "string" },
+          "timestamp_zulu": { "type": "string", "format": "date-time" },
+          "pass_rate_percentage": { "type": "number", "description": "Percentage of tests that passed." },
+          "coverage_percentage": { "type": "number", "description": "Overall code coverage percentage." },
+          "technical_debt_minutes": { "type": "integer", "description": "Total accumulated technical debt." },
+          "critical_security_findings": { "type": "integer", "description": "Count of critical security vulnerabilities." },
+          "p95_latency_ms": { "type": "number", "description": "95th percentile load test latency, if applicable." }
+        }
+      }
+    }
+  }
+}

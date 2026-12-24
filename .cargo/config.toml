@@ -1,0 +1,4 @@
+# Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only
+
+[alias]
+xtask = "run --locked -q -p hanaden-utcrs-xtask --"

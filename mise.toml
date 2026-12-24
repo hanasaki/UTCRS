@@ -1,0 +1,4 @@
+# Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only
+[tools]
+rust = "1.92.0"
+just = "1.59.0"

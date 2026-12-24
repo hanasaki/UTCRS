@@ -1,0 +1,27 @@
+# Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name="hanaden-utcrs"
+version.workspace=true
+edition="2024"
+authors.workspace=true
+license.workspace=true
+repository.workspace=true
+publish.workspace=true
+[lib]
+doctest=false
+[dependencies]
+adapter.workspace=true
+anyhow.workspace=true
+coverage.workspace=true
+evidence.workspace=true
+execution.workspace=true
+inventory.workspace=true
+listener.workspace=true
+model.workspace=true
+regression.workspace=true
+relay.workspace=true
+reporting.workspace=true
+schema.workspace=true
+storage.workspace=true
+suite.workspace=true
+serde_json.workspace=true

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>coverage/api/src/lib.rs · Hanaden</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="quality.css"><header><div><a href="../index.html">H &nbsp; Hanaden</a><a href="../business/product/index.html">Product</a><a href="../technical/product/index.html">Technical</a><a href="index.html">Quality</a></div></header><main><p><a href="index.html#coverage">← Coverage</a></p><h1>coverage/api/src/lib.rs</h1><p>LLVM execution counts · green executed · red missed · unshaded non-instrumented. Branch counts appear below their line.</p><pre><span class="">    1|       |// Copyright © 2026 Frederick Bloom | SPDX-License-Identifier: AGPL-3.0-only</span>
+<span class="">    2|       |#[derive(Default, serde::Serialize, Debug)]</span>
+<span class="">    3|       |pub struct Coverage {</span>
+<span class="">    4|       |    pub lines: std::collections::BTreeMap&lt;String, bool&gt;,</span>
+<span class="">    5|       |    pub branches: std::collections::BTreeMap&lt;String, bool&gt;,</span>
+<span class="">    6|       |    pub functions: std::collections::BTreeMap&lt;String, bool&gt;,</span>
+<span class="">    7|       |}</span>
+<span class="">    8|       |impl Coverage {</span>
+<span class="hit">    9|  4.09k|    pub fn add(&amp;mut self, other: Self) {</span>
+<span class="hit">   10|  12.2k|        for (m, o) in [</span>
+<span class="hit">   11|  4.09k|            (&amp;mut self.lines, other.lines),</span>
+<span class="hit">   12|  4.09k|            (&amp;mut self.branches, other.branches),</span>
+<span class="hit">   13|  4.09k|            (&amp;mut self.functions, other.functions),</span>
+<span class="hit">   14|  4.09k|        ] {</span>
+<span class="hit">   15|  49.1k|            for (k, b) in o {</span>
+<span class="">                                        ^12.2k</span>
+<span class="hit">   16|  49.1k|                *m.entry(k).or_default() |= b;</span>
+<span class="hit">   17|  49.1k|            }</span>
+<span class="">   18|       |        }</span>
+<span class="hit">   19|  4.09k|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | _RNvMCscrxn7BuTFta_26hanaden_utcrs_coverage_apiNtB2_8Coverage3add:</span>
+<span class="">  |    9|  4.09k|    pub fn add(&amp;mut self, other: Self) {</span>
+<span class="">  |   10|  12.2k|        for (m, o) in [</span>
+<span class="">  |   11|  4.09k|            (&amp;mut self.lines, other.lines),</span>
+<span class="">  |   12|  4.09k|            (&amp;mut self.branches, other.branches),</span>
+<span class="">  |   13|  4.09k|            (&amp;mut self.functions, other.functions),</span>
+<span class="">  |   14|  4.09k|        ] {</span>
+<span class="">  |   15|  49.1k|            for (k, b) in o {</span>
+<span class="">  |                                        ^12.2k</span>
+<span class="">  |   16|  49.1k|                *m.entry(k).or_default() |= b;</span>
+<span class="">  |   17|  49.1k|            }</span>
+<span class="">  |   18|       |        }</span>
+<span class="">  |   19|  4.09k|    }</span>
+<span class="">  ------------------</span>
+<span class="">  | Unexecuted instantiation: _RNvMCs3vseh09j8fc_26hanaden_utcrs_coverage_apiNtB2_8Coverage3add</span>
+<span class="">  ------------------</span>
+<span class="">   20|       |}</span>
+<span class=""></span>
+<span class=""></span></pre><footer>© 2026 Frederick Bloom · AGPL-3.0-only · UTCRS 0.0.1 · Development</footer></main></html>
